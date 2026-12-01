@@ -35,6 +35,9 @@ workspace, with a web editor, SVG and PNG.
      get the current source: merge your change into it and save again. Keep its `type` line.
 7. Give the user the links from the result: the editor, SVG and PNG. Do not paste SVG. You cannot
    open the links yourself; they open for the signed-in user.
+8. To save the drawing to a file, call `get_diagram_image` (`format` `svg` or `png`) and run the
+   `command` it returns with Bash straight away: it downloads the file to `filename`, and the link
+   expires after a few minutes.
 
 ## Tools
 
@@ -45,6 +48,7 @@ workspace, with a web editor, SVG and PNG.
 | `check_diagram` | check source without saving anything |
 | `list_diagrams` | find saved diagrams by name |
 | `get_diagram` | fetch a saved diagram's source and revision |
+| `get_diagram_image` | get a short-lived download link and `curl` command for a saved version's SVG or PNG |
 | `save_diagram` | create a diagram, or save a new version of one |
 | `get_diagram_type`, `save_diagram_type` | read or change a diagram type (only when the user asks to) |
 | `get_component_type`, `save_component_type` | read or change a building block (only when the user asks to) |
