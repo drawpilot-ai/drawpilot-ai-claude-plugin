@@ -1,0 +1,12 @@
+{
+  "name": "drawpilot",
+  "owner": { "name": "DrawPilot", "url": "https://drawpilot.ai" },
+  "description": "DrawPilot for Claude Code: draw, check and save architecture diagrams in your DrawPilot workspace.",
+  "plugins": [
+    {
+      "name": "drawpilot",
+      "source": "./",
+      "description": "Draw, check and save DrawPilot diagrams from Claude Code."
+    }
+  ]
+}
