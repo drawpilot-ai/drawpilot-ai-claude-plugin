@@ -85,20 +85,21 @@ If the DrawPilot tools are missing or fail with an authentication error, you can
 explain `.ga` source from the reference above. Tell the user how to connect:
 
 - Run `/mcp` and sign in to DrawPilot under "drawpilot".
-- If the address is wrong or empty: copy the workspace's MCP address from DrawPilot,
-  Settings → Assistants (it looks like `https://drawpilot.ai/mcp/<code>`). Run
-  `/plugin configure drawpilot`, paste the address, run `/reload-plugins`, then `/mcp` to sign in.
+- If no DrawPilot server is linked, or its address is wrong: ask the user to copy the workspace's
+  MCP address from DrawPilot, Settings → Workspace → Assistants (it looks like
+  `https://drawpilot.ai/mcp/<code>`), then run `/drawpilot:workspace <address>` in the project
+  folder, or `/drawpilot:workspace --default <address>` once for every folder. Then restart
+  Claude Code, approve the drawpilot server when asked, and run `/mcp` to sign in. Users of an
+  earlier plugin version run `/drawpilot:workspace --default <address>` once.
 - If a tool says a Free plan limit is reached (diagram types, building blocks, diagrams): tell
   the user; DrawPilot Pro has no limits. Editing what exists always works.
 - If the tools stopped working after the user connected another assistant: the Free plan connects
   one assistant at a time. Run `/mcp` and sign in again, or keep both with Pro.
 
-## Working on another workspace
+## Which workspace
 
-The plugin uses one workspace address per user.
-
-- **To switch:** `/plugin configure drawpilot`, paste the other workspace's address,
-  `/reload-plugins`, then `/mcp` to sign in again.
-- **To use a second workspace next to it:** add that workspace as its own server, e.g.
-  `claude mcp add --transport http --scope project drawpilot-acme <address>`. Then ask the user
-  which workspace to save in, and use that server's tools.
+An assistant works in exactly one workspace: the one whose address the `drawpilot` server was
+linked with, per folder (`/drawpilot:workspace <address>`) or for every folder
+(`/drawpilot:workspace --default <address>`). A folder's link wins over the default. There is no
+tool to list or switch workspaces; to work in another one, the user links the folder to that
+workspace's address.
