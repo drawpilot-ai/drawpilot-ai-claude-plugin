@@ -26,6 +26,56 @@ Sheet background `#FFFFFF`. Header title `#17304F`, header subtitle `#2E6FC0`,
 eyebrow `#5B85C2`. Zone default tint `#ECF3FC` with border `#A6C4E8`; a dashed
 zone border is `#AEBACB`, dash `7 5`.
 
+## Brand colours
+
+A brand colour (`spec/LANGUAGE.md`, "Brand colours") is one `#RRGGBB`; its set is
+derived from it by this rule, exactly, so every implementation draws it alike. A
+band (`band` node or zone) writes its title in the set's **ink** instead of white.
+
+Arithmetic is on integers 0–255 per channel:
+
+- **mix(a, b, p)** — per channel `(a·p + b·(100 − p) + 50) div 100`, i.e. p % of
+  `a`, rounded half up.
+- **luminance** — each channel value `v` maps to its linear value
+  `c = v/255`, `c ≤ 0.04045 ? c/12.92 : ((c + 0.055)/1.055)^2.4`, multiplied
+  by 1 000 000 and rounded to an integer (no value lies near a rounding
+  boundary, so double precision suffices); luminance is
+  `2126·R + 7152·G + 722·B` of those integers (units of 1e-10).
+- **darken(x, max)** — `x` when its luminance is at most `max`, else the first of
+  mix(x, black, 95), mix(x, black, 90), … mix(x, black, 0) whose luminance is.
+
+The limits are the luminances at which contrast with white, `1.05 / (L + 0.05)`,
+is exactly a ratio: 7:1 at 1 000 000 000 (L 0.10), 3:1 at 3 000 000 000 (L 0.30),
+1.5:1 at 6 500 000 000 (L 0.65). A colour whose luminance exceeds 6 500 000 000
+is **light**.
+
+| shade  | value |
+|--------|-------|
+| fill   | `#FFFFFF` |
+| border | darken(mix(colour, white, 35), 6 500 000 000) |
+| title  | darken(colour, 1 000 000 000) — at least 7:1 on white |
+| body   | mix(title, `#6E7C91`, 25) |
+| line   | darken(mix(colour, white, 70), 3 000 000 000) — at least 3:1 on white |
+| strong | the colour |
+| soft   | mix(colour, white, 16); a light colour: the colour |
+| tint   | mix(colour, white, 8); a light colour: mix(colour, white, 50) |
+| ink    | `#FFFFFF` when `(luminance + 500 000 000)² ≤ 5.25·10^18` (white contrasts at least as much as black), else `#000000` |
+
+Worked examples (implementations must reproduce them):
+
+| colour | fill | border | title | body | line | strong | soft | tint | ink |
+|--------|------|--------|-------|------|------|--------|------|------|-----|
+| #000000 | #FFFFFF | #A6A6A6 | #000000 | #535D6D | #4D4D4D | #000000 | #D6D6D6 | #EBEBEB | #FFFFFF |
+| #FFFFFF | #FFFFFF | #CCCCCC | #595959 | #697383 | #8C8C8C | #FFFFFF | #FFFFFF | #FFFFFF | #000000 |
+| #ECEAE6 | #FFFFFF | #C6C6C5 | #535251 | #677281 | #91908F | #ECEAE6 | #ECEAE6 | #F6F5F3 | #000000 |
+| #1B436A | #FFFFFF | #AFBDCB | #1B436A | #596E87 | #5F7B97 | #1B436A | #DBE1E7 | #EDF0F3 | #FFFFFF |
+| #6E1C3B | #FFFFFF | #CCB0BA | #6E1C3B | #6E647C | #9A6076 | #6E1C3B | #E8DBE0 | #F3EDEF | #FFFFFF |
+| #D2B37C | #FFFFFF | #D7CDBC | #5F5138 | #6A717B | #9D8D72 | #D2B37C | #F8F3EA | #FBF9F5 | #000000 |
+
+A brand colour's connections use its `line`, and their arrowhead marker is
+`ga-arr-<name>` like a built-in's; `ga-arr-failed` is the failed connections'
+marker, which is why `failed` is not a brand colour name.
+
 ## Typography
 
 A humanist sans throughout; the reference uses Lato with a system fallback

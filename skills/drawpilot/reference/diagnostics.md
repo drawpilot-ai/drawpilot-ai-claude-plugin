@@ -19,11 +19,12 @@ Required checks:
 
 | level | condition |
 |-------|-----------|
-| error | statement cannot be parsed, or an unknown keyword, shape or option |
+| error | statement cannot be parsed, or an unknown keyword, shape or option (an unknown colour is a warning, below) |
 | error | duplicate id, naming the line of the first use |
 | error | zone missing a position or size; zone never closed; stray `}` |
 | error | connection endpoint not found, with a distinct message when the name is a zone |
 | error | two nodes overlapping, naming both and the first shared cell |
+| warning | unknown colour name, listing the built-in colours then the brand colours (spec/LANGUAGE.md, "Brand colours"); the element draws in its default colour. In a building block's snippet: once per block, naming it (`Building block "X" uses unknown color "c"; it is drawn in its default colour. Use ...`); the block keeps the rest of its look |
 | warning | node or zone outside its parent zone, restating that child coordinates are relative |
 | warning | content larger than the declared grid |
 | warning | node drawn inside a zone's area but not declared inside it |

@@ -1,7 +1,7 @@
 <!-- Generated from spec/LANGUAGE.md by bin/rails plugin:build. Edit the source, not this copy. -->
 # Language reference (normative)
 
-Version 0.5. This file defines the language. The section between the markers is
+Version 0.6. This file defines the language. The section between the markers is
 written to be pasted verbatim into the system prompt of a model that authors
 diagrams, so keep it self-contained and free of implementation detail.
 
@@ -61,6 +61,11 @@ own line. `{ }` ends the line of an empty zone.
 
 One token sets fill, border, title, band and connection colour together.
 `purple`, `rust`, `grey` and `gray` are accepted aliases.
+
+A workspace may also have **brand colours**, named like `petrol-blue`: write them
+the same way (`color=petrol-blue`). When you are given a list of brand colours,
+prefer them where the diagram should follow the house style; the built-ins stay
+usable. An unknown colour name is a warning and draws the default colour.
 
 ## Body text
 
@@ -208,6 +213,7 @@ Always give the diagram a context: what it shows and what it wants to make clear
     ports       := side? ':' side?          side := 'n'|'e'|'s'|'w'
     via         := 'via' point+
     option      := 'color=' name | 'shape=' name | 'align=' ('center'|'left')
+                   # a color name is a built-in, an alias, or a brand colour name
     contextattr := 'context=' string            # one token: no space around '='
     point       := number ',' number        (number may end in .5 for via only)
     integer     := [0-9]+
@@ -233,6 +239,25 @@ same line.
 A parser MUST be tolerant: it reports a diagnostic and continues to the next
 line rather than aborting, so that an author (or a model) always gets a render
 plus a full problem list.
+
+## Brand colours
+
+An application may hand the compiler a **palette** next to the types: up to 32
+brand colours, each a name and one `#RRGGBB` (JSON `{ "petrol-blue": "#1B436A" }`;
+`ga --palette` reads that file). A name matches `[a-z][a-z0-9-]{0,39}` and is never
+a built-in colour or alias (`blue navy slate rose amber green violet teal note
+purple rust grey gray`), nor `failed`, which the renderer keeps for the marker of
+a connection that could not be routed. `color=<name>` then accepts it on zones, nodes,
+connections and in building-block snippets; its shades are derived from the one
+HEX (spec/RENDERING.md, "Brand colours"). The palette is not source: an entry
+that breaks these rules is skipped without a diagnostic (an application refuses
+it before saving), and entries are used in name order, so the same source and
+the same palette draw the same picture. A name not in the built-ins or the
+palette is a warning listing the built-ins, then the brand names, and the
+element draws in its default colour. A building block whose snippet names such a
+colour (a brand colour deleted or renamed after the block was written) keeps the
+rest of its look, draws in its default colour and warns the same way, naming the
+block; an application refuses to save a block like it.
 
 ## Diagram type libraries
 
