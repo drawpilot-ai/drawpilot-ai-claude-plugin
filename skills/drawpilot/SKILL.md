@@ -22,6 +22,8 @@ workspace, with a web editor, SVG and PNG.
    blocks by their names. If no type fits, draw without one and say so.
 3. Write the source. Plan the grid first: rows for layers, columns for flow, zones around what
    belongs together. Read [the language reference](reference/language.md) when unsure.
+   Boxes may carry an `icon=` and `tags=`: take icon names only from the `get_instructions`
+   result (Pro; never invent one), and tags on every plan.
 4. **Explain the diagram.** Add a `context "…"` line saying what the diagram shows and why, and
    `context="…"` on the boxes and connections whose choice is not obvious (why this integration is
    asynchronous, why this system owns that data). A diagram type or building block may require it:

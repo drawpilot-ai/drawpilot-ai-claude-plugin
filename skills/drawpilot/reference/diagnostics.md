@@ -25,6 +25,11 @@ Required checks:
 | error | connection endpoint not found, with a distinct message when the name is a zone |
 | error | two nodes overlapping, naming both and the first shared cell |
 | warning | unknown colour name, listing the built-in colours then the brand colours (spec/LANGUAGE.md, "Brand colours"); the element draws in its default colour. In a building block's snippet: once per block, naming it (`Building block "X" uses unknown color "c"; it is drawn in its default colour. Use ...`); the block keeps the rest of its look |
+| warning | unknown icon name in `icon=` or an `icon:` tag, listing the built-in icons then the others (spec/LANGUAGE.md, "Icons"); the box draws without it. In a building block's snippet: once per block, naming it (`Building block "X" uses unknown icon "i"; it is drawn without it. Use ...`); the block keeps the rest of its look |
+| warning | `icon=` or `icon:` with a name that is not a valid icon name (ignored) |
+| warning | a second `icon=` or `tags=` on a node, naming it (the last one is used) |
+| warning | an empty `tags=""` (ignored) |
+| warning | more than 3 tags on a node; the extra ones are not drawn, each named |
 | warning | node or zone outside its parent zone, restating that child coordinates are relative |
 | warning | content larger than the declared grid |
 | warning | node drawn inside a zone's area but not declared inside it |
@@ -47,6 +52,10 @@ Required checks:
 | warning | a diagram type that requires a context, on a diagram without a `context` line (on the `type` line) |
 | warning | an element or connection drawn with a building block that requires a context, without `context=` (one warning per element or connection) |
 | info | element that writes an attribute its type also sets, naming the attributes |
+| info | icons not available (`icons` absent) and a node has `icon=` or an icon tag: once per diagram; the boxes draw without icons |
+| info | a box too narrow for its icon (narrower than the icon plus 3 characters of title): the icon is not drawn, naming the box |
+| info | a box with no room for some of its tags: too short for title and tags (all dropped), or too narrow (dropped from the last), naming the box and the count |
+| info | a text tag longer than 16 characters (drawn cut with "…") |
 | info | node auto-placed because it had no coordinates, naming the cell chosen |
 | info | connection crossing others, with the count |
 

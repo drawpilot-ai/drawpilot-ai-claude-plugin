@@ -1,7 +1,7 @@
 <!-- Generated from spec/LANGUAGE.md by bin/rails plugin:build. Edit the source, not this copy. -->
 # Language reference (normative)
 
-Version 0.6. This file defines the language. The section between the markers is
+Version 0.7. This file defines the language. The section between the markers is
 written to be pasted verbatim into the system prompt of a model that authors
 diagrams, so keep it self-contained and free of implementation detail.
 
@@ -23,7 +23,7 @@ larger than the declared grid is drawn but reported as a warning.
 ## Boxes and groups
 
     zone ID "Label" ["subtitle"] X,Y WxH [color=...] [shape=...] [context="..."] {
-    node ID [TYPE] "Title" ["body"] X,Y [WxH] [color=...] [shape=...] [align=center|left] [context="..."]
+    node ID [TYPE] "Title" ["body"] X,Y [WxH] [color=...] [shape=...] [align=center|left] [icon=NAME] [tags="..."] [context="..."]
     A -> B ["label"] [sync|async|batch] [color=...] [S:T] [via X,Y ...] [context="..."]
 
 A zone line ends with `{`; its children follow, one per line; `}` closes it on its
@@ -66,6 +66,24 @@ A workspace may also have **brand colours**, named like `petrol-blue`: write the
 the same way (`color=petrol-blue`). When you are given a list of brand colours,
 prefer them where the diagram should follow the house style; the built-ins stay
 usable. An unknown colour name is a warning and draws the default colour.
+
+## Icons and tags
+
+    node erp core-system "SAP S/4" 2,1 icon=sap tags="PCI,EU,icon:lock"
+
+- `icon=NAME` puts one icon on a `node`. The names you may use come from the
+  instructions you were given (a built-in set, plus the workspace's own); never
+  invent one. An unknown name is a warning and the box draws without an icon.
+- `tags="a,b,c"` puts small labels on a `node`: comma separated, at most 3 are
+  drawn (more is a warning), a text tag at most 16 characters (longer is cut). An
+  entry `icon:NAME` is a tag drawn as an icon. Write `tags="..."` with no space
+  around `=`.
+- Both are for `node` lines only, not zones or connections. A building block's
+  snippet may have them; your own `icon=` replaces the block's icon and your own
+  `tags=` replaces the block's tags.
+- Tags take the bottom row of a box, so a box with tags needs 2 rows at normal spacing
+  (a 1-row box drawn with a building block has no room and drops them).
+- Where icons are not available, they are left out and the diagram says so once.
 
 ## Body text
 
@@ -201,7 +219,7 @@ Always give the diagram a context: what it shows and what it wants to make clear
     typename    := [a-z][a-z0-9-]*
     name        := [a-z]+
     zone        := 'zone' id typename? string string? point size (option | contextattr)* ('{' | '{' '}')?
-    node        := 'node' id nodetype? string? string? point? size? (option | contextattr)*
+    node        := 'node' id nodetype? string? string? point? size? (option | iconopt | tagsattr | contextattr)*
                    # a node without a point is auto-placed; one without a size is 1x1
     nodetype    := any bare word without '=' that is not a point or size
                    # built-in type, or (under a type line) a building block
@@ -214,6 +232,11 @@ Always give the diagram a context: what it shows and what it wants to make clear
     via         := 'via' point+
     option      := 'color=' name | 'shape=' name | 'align=' ('center'|'left')
                    # a color name is a built-in, an alias, or a brand colour name
+    iconopt     := 'icon=' iconname             # nodes only
+    iconname    := [a-z][a-z0-9-]{0,39}
+    tagsattr    := 'tags=' string               # nodes only; one token: no space around '='
+                   # the string is entries separated by ',' (trimmed, empty ones dropped);
+                   # an entry 'icon:' iconname is an icon tag, any other a text tag
     contextattr := 'context=' string            # one token: no space around '='
     point       := number ',' number        (number may end in .5 for via only)
     integer     := [0-9]+
@@ -227,9 +250,9 @@ unexpected token.
 
 Tokens are whitespace separated; order is free after the required ones. A
 lower-case word, `=` and a string with nothing between them (`context="a b"`) is
-one token whose value is the string's text; only `context` takes this form, and
-any other `key="..."` is an unexpected token. A second `context=` on a line wins
-over the first, with a warning. A `}`
+one token whose value is the string's text; only `context` and (on a node) `tags`
+take this form, and any other `key="..."` is an unexpected token. A second
+`context=`, `tags=` or `icon=` on a line wins over the first, with a warning. A `}`
 closes the innermost open zone and may be followed by another statement on the
 same line. A line that ends in `{` and `}` with only whitespace between (`{ }` or
 `{}`) opens a zone and closes it at once: a zone with no children, the same as `{`
@@ -258,6 +281,32 @@ element draws in its default colour. A building block whose snippet names such a
 colour (a brand colour deleted or renamed after the block was written) keeps the
 rest of its look, draws in its default colour and warns the same way, naming the
 block; an application refuses to save a block like it.
+
+## Icons
+
+An application may hand the compiler **icons** next to the types: a map from a
+name (`[a-z][a-z0-9-]{0,39}`) to an icon, `{ "view_box": "0 0 24 24", "elements":
+[["path", {"d": "..."}], ["g", {...}, [children]]] }` (JSON; `ga --icons` reads a
+folder of `.svg` files). The elements are `path circle ellipse rect line polyline
+polygon g`, only `g` has children, at most 4 levels deep; attributes are an allow
+list (geometry, `transform`, `stroke-width`, `stroke-linecap`, `stroke-linejoin`,
+`fill-rule`, `opacity`, `fill`, `stroke`), a colour is `#RRGGBB`, `none` or
+`currentColor`, and nothing that refers elsewhere (`url(`) is allowed. An entry
+that breaks these rules, or beyond the first 32 in name order, is skipped without
+a diagnostic (an application refuses it before saving), so the same source and
+icons draw the same picture.
+
+`icons` absent (`nil`) means icons are not available, which is not the same as an
+empty map: any `icon=` or icon tag then gives one info for the diagram, the boxes
+draw without them, and icon tags are dropped before the 3 tags are counted. With
+a map, an `icon=` or icon tag naming no entry is a warning listing the built-in
+names, then the others, and the box draws without it. A building block whose
+snippet names such an icon keeps the rest of its look, draws without the icon and
+warns once, naming the block.
+
+Order of settling: the building block's icon and tags, replaced by the element's
+own; then icons that are not available or not known are dropped; then at most 3
+tags are kept. The built-in set is Lucide (ISC licence, kept beside the data).
 
 ## Diagram type libraries
 

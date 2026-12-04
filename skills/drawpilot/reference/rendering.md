@@ -115,6 +115,32 @@ implementation should prefer to warn rather than silently truncate.
 A `panel` zone centres its title over the horizontal space its child nodes
 leave free, not over its whole width.
 
+## Icons and tags
+
+A `node` may carry an icon and up to 3 tags (spec/LANGUAGE.md, "Icons and tags"). Both are
+drawn per element, with colours on the elements, so an export stands alone.
+
+**Icon.** 18px square, centred vertically on the first title line, 6px left of it. The icon and
+title are centred together: a centred title moves right by 12px, half of the icon plus gap; a
+left-aligned title moves right 24px. The title wraps and cuts as before in the width that is left.
+In `pill` and `plain` boxes it stands in front of the text; in `band` and `softband` boxes it
+is in the band. It is drawn as a nested `<svg>` with the icon's `viewBox`. A built-in icon is
+drawn in the box's title colour, in the band's text colour (white for the built-in colours) on
+a `band`; an uploaded icon keeps its own colours and only its `currentColor` takes the title
+colour. "Built-in" means the name is one of the built-in icons and the icon is the built-in one.
+A box narrower than the icon, 3 title characters (8px each) and 8px at each side (64px) draws
+no icon (info).
+
+**Tags.** Capsules 16px high with 9px bold text in the title colour, 1.1px outline in the title
+colour on a white fill, 4px apart, right-aligned along the bottom row of the box: the last
+capsule ends 8px from the right border and the row's bottom is 8px above the bottom border. A
+text capsule is as wide as its text (0.56 of the size per character) plus 7px on each side; an
+icon tag is a 24px wide capsule holding a 12px icon in the title colour. Tags reserve the
+bottom row (16px plus 8px): body text stops 6px above it, as overflowing body text does. A box
+with a title and no body moves its title up to make room, as far as its top allows; a box too
+short for title and tags (or where title and tags would meet) draws no tags (info), and tags
+that do not fit the width are dropped from the last (info).
+
 ## Body text blocks
 
 `|` splits the body into blocks rendered top to bottom: an empty block is a
