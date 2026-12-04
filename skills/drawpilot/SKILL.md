@@ -52,6 +52,7 @@ workspace, with a web editor, SVG and PNG.
 | `save_diagram` | create a diagram, or save a new version of one |
 | `get_diagram_type`, `save_diagram_type` | read or change a diagram type (only when the user asks to) |
 | `get_component_type`, `save_component_type` | read or change a building block (only when the user asks to) |
+| `save_brand_colours` | set the workspace's brand colours: a preview first, then the save with its `based_on` (only when the user asks to; owner on Pro) |
 
 ## Diagram types and building blocks
 

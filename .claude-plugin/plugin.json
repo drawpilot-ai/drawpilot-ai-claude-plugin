@@ -1,7 +1,7 @@
 {
   "name": "drawpilot",
   "displayName": "DrawPilot",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Draw, check and save DrawPilot architecture diagrams from Claude Code, in your own workspace.",
   "author": {
     "name": "DrawPilot",
