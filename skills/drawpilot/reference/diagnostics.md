@@ -5,8 +5,10 @@ The problem list is a first-class output, not a debugging aid. It is how an
 authoring model learns what to fix, so every message names the element, the
 line, and the change to make.
 
-    Node "crm" at 4,2 sticks out of zone "azure" (3x3). Coordinates inside a
-    zone are relative to its top-left cell.
+```text
+Node "crm" at 4,2 sticks out of zone "azure" (3x3). Coordinates inside a
+zone are relative to its top-left cell.
+```
 
 Levels:
 

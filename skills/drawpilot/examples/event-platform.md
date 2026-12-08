@@ -1,4 +1,9 @@
-# Generated from conformance/cases/event-platform.ga by bin/rails plugin:build. Edit the source, not this copy.
+<!-- Generated from conformance/cases/event-platform.ga by bin/rails plugin:build. Edit the source, not this copy. -->
+# Event platform
+
+An example of DrawPilot diagram source (`.ga`).
+
+```ga
 diagram "Event-driven platform" grid 11x6
 
 node mobile user "Mobile app" 0,1
@@ -31,3 +36,4 @@ orders  -> odb "SQL" s:n
 bus     -> lake "stream" batch s:n
 billing -> bank "charge"
 ship    -> carrier "book"
+```

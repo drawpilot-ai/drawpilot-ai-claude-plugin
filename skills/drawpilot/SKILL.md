@@ -78,9 +78,9 @@ assistant gets", or with `/drawpilot:types`.
 - [Diagnostics](reference/diagnostics.md): every error, warning and info.
 
 Examples of good source:
-- [Minimal](examples/minimal.ga)
-- [Order integration](examples/order-integration.ga)
-- [Event platform](examples/event-platform.ga)
+- [Minimal](examples/minimal.md)
+- [Order integration](examples/order-integration.md)
+- [Event platform](examples/event-platform.md)
 
 ## When the DrawPilot server is not connected
 

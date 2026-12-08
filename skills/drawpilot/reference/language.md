@@ -11,20 +11,24 @@ One statement per line. `#` or `//` starts a comment. Indentation is free.
 
 ## Header and canvas
 
-    diagram "Title" grid COLSxROWS
-    eyebrow "small line above the title"          (optional)
-    subtitle "second half of the headline"        (optional)
-    spacing tight|normal|wide                     (gap between cells, default normal)
-    cell WxH                                      (cell size in px, default 190x120)
+```text
+diagram "Title" grid COLSxROWS
+eyebrow "small line above the title"          (optional)
+subtitle "second half of the headline"        (optional)
+spacing tight|normal|wide                     (gap between cells, default normal)
+cell WxH                                      (cell size in px, default 190x120)
+```
 
 `grid` is optional; without it the canvas is sized from the content. Content
 larger than the declared grid is drawn but reported as a warning.
 
 ## Boxes and groups
 
-    zone ID "Label" ["subtitle"] X,Y WxH [color=...] [shape=...] [context="..."] {
-    node ID [TYPE] "Title" ["body"] X,Y [WxH] [color=...] [shape=...] [align=center|left] [icon=NAME] [tags="..."] [context="..."]
-    A -> B ["label"] [sync|async|batch] [color=...] [S:T] [via X,Y ...] [context="..."]
+```text
+zone ID "Label" ["subtitle"] X,Y WxH [color=...] [shape=...] [context="..."] {
+node ID [TYPE] "Title" ["body"] X,Y [WxH] [color=...] [shape=...] [align=center|left] [icon=NAME] [tags="..."] [context="..."]
+A -> B ["label"] [sync|async|batch] [color=...] [S:T] [via X,Y ...] [context="..."]
+```
 
 A zone line ends with `{`; its children follow, one per line; `}` closes it on its
 own line. `{ }` ends the line of an empty zone.
@@ -69,7 +73,9 @@ usable. An unknown colour name is a warning and draws the default colour.
 
 ## Icons and tags
 
-    node erp core-system "SAP S/4" 2,1 icon=sap tags="PCI,EU,icon:lock"
+```ga
+node erp core-system "SAP S/4" 2,1 icon=sap tags="PCI,EU,icon:lock"
+```
 
 - `icon=NAME` puts one icon on a `node`. The names you may use come from the
   instructions you were given (a built-in set, plus the workspace's own); never
@@ -120,9 +126,11 @@ a node, of a zone and after a connection's endpoints. A block is a box (a
 says where each block goes (in which group, or at the top) and which blocks may
 connect, with which lines:
 
-    node erp core-system "SAP" 2,1
-    zone layer1 layer "Channels" 0,0 6x2 {
-    a -> b "label" event
+```ga
+node erp core-system "SAP" 2,1
+zone layer1 layer "Channels" 0,0 6x2 {
+a -> b "label" event
+```
 
 In a diagram with a `type` line, use only that type's blocks, or a
 plain `node`/`zone`; the built-in types above (`app`, `service`, ...) give a
@@ -151,9 +159,11 @@ missing one gives a warning.
 
 ## Context
 
-    context "What the diagram shows and what it wants to make clear."
-    node web app "Web shop" 1,1 context="Owns the basket, not the order."
-    web -> esb "orders" async context="Async, so an outage never blocks checkout."
+```ga
+context "What the diagram shows and what it wants to make clear."
+node web app "Web shop" 1,1 context="Owns the basket, not the order."
+web -> esb "orders" async context="Async, so an outage never blocks checkout."
+```
 
 Always give the diagram a context: what it shows and what it wants to make clear. Give a component or a connection a context when the reason for it, or for how it is built, is not obvious from the picture.
 
@@ -178,71 +188,75 @@ Always give the diagram a context: what it shows and what it wants to make clear
 
 ## Worked example
 
-    diagram "Order integration" grid 13x7
-    context "How a web order reaches the ERP and the CRM through Service Bus."
+```ga
+diagram "Order integration" grid 13x7
+context "How a web order reaches the ERP and the CRM through Service Bus."
 
-    zone onprem "On-premises" 0,0 4x7 color=slate {
-      node erp sys "SAP ERP" 1,1 2x1
-      node db  db  "Orders DB" 1,3
-    }
-    zone azure "Azure" 5,0 6x7 color=blue {
-      node web app "Webshop" 3,0
-      zone int "Integration VNet" 0,2 6x3 color=violet {
-        node apim gw    "API Management" 0,1
-        node sb   queue "Service Bus"    2,1
-      }
-    }
-    node crm saas "Salesforce" 12,3
+zone onprem "On-premises" 0,0 4x7 color=slate {
+  node erp sys "SAP ERP" 1,1 2x1
+  node db  db  "Orders DB" 1,3
+}
+zone azure "Azure" 5,0 6x7 color=blue {
+  node web app "Webshop" 3,0
+  zone int "Integration VNet" 0,2 6x3 color=violet {
+    node apim gw    "API Management" 0,1
+    node sb   queue "Service Bus"    2,1
+  }
+}
+node crm saas "Salesforce" 12,3
 
-    web  -> apim "REST"
-    apim -> sb   "publish" async context="Async, so an ERP outage never blocks checkout."
-    sb   -> erp  "IDoc"
-    erp  -> db   "JDBC"
-    sb   -> crm  "upsert account"
+web  -> apim "REST"
+apim -> sb   "publish" async context="Async, so an ERP outage never blocks checkout."
+sb   -> erp  "IDoc"
+erp  -> db   "JDBC"
+sb   -> crm  "upsert account"
+```
 <!-- spec:end -->
 
 ## Grammar (normative)
 
-    file        := line*
-    line        := statement? comment?
-    comment     := ('#' | '//') any*
-    statement   := diagram | eyebrow | subtitle | spacing | cell | grid
-                 | typeline | context | zone | node | connection | '}'
-    diagram     := 'diagram' string ('grid' size)?
-    eyebrow     := 'eyebrow' string
-    subtitle    := 'subtitle' string
-    spacing     := 'spacing' ('tight' | 'normal' | 'wide')
-    cell        := 'cell' size
-    grid        := 'grid' size
-    typeline    := 'type' typename integer?    # at most once, before any zone, node or connection
-    context     := 'context' string             # anywhere, repeatable: one paragraph each
-    typename    := [a-z][a-z0-9-]*
-    name        := [a-z]+
-    zone        := 'zone' id typename? string string? point size (option | contextattr)* ('{' | '{' '}')?
-    node        := 'node' id nodetype? string? string? point? size? (option | iconopt | tagsattr | contextattr)*
-                   # a node without a point is auto-placed; one without a size is 1x1
-    nodetype    := any bare word without '=' that is not a point or size
-                   # built-in type, or (under a type line) a building block
-    connection  := id arrow id (string | kind | typename | option | ports | via | contextattr)*
-                   # typename here is the link type: only in a diagram with a type line,
-                   # and only a bare word that is not sync|async|batch, a port or via
-    arrow       := '->' | '<-' | '<->' | '--'
-    kind        := 'sync' | 'async' | 'batch'
-    ports       := side? ':' side?          side := 'n'|'e'|'s'|'w'
-    via         := 'via' point+
-    option      := 'color=' name | 'shape=' name | 'align=' ('center'|'left')
-                   # a color name is a built-in, an alias, or a brand colour name
-    iconopt     := 'icon=' iconname             # nodes only
-    iconname    := [a-z][a-z0-9-]{0,39}
-    tagsattr    := 'tags=' string               # nodes only; one token: no space around '='
-                   # the string is entries separated by ',' (trimmed, empty ones dropped);
-                   # an entry 'icon:' iconname is an icon tag, any other a text tag
-    contextattr := 'context=' string            # one token: no space around '='
-    point       := number ',' number        (number may end in .5 for via only)
-    integer     := [0-9]+
-    size        := integer 'x' integer
-    id          := [A-Za-z_][A-Za-z0-9_.-]*
-    string      := '"' [^"]* '"'
+```text
+file        := line*
+line        := statement? comment?
+comment     := ('#' | '//') any*
+statement   := diagram | eyebrow | subtitle | spacing | cell | grid
+             | typeline | context | zone | node | connection | '}'
+diagram     := 'diagram' string ('grid' size)?
+eyebrow     := 'eyebrow' string
+subtitle    := 'subtitle' string
+spacing     := 'spacing' ('tight' | 'normal' | 'wide')
+cell        := 'cell' size
+grid        := 'grid' size
+typeline    := 'type' typename integer?    # at most once, before any zone, node or connection
+context     := 'context' string             # anywhere, repeatable: one paragraph each
+typename    := [a-z][a-z0-9-]*
+name        := [a-z]+
+zone        := 'zone' id typename? string string? point size (option | contextattr)* ('{' | '{' '}')?
+node        := 'node' id nodetype? string? string? point? size? (option | iconopt | tagsattr | contextattr)*
+               # a node without a point is auto-placed; one without a size is 1x1
+nodetype    := any bare word without '=' that is not a point or size
+               # built-in type, or (under a type line) a building block
+connection  := id arrow id (string | kind | typename | option | ports | via | contextattr)*
+               # typename here is the link type: only in a diagram with a type line,
+               # and only a bare word that is not sync|async|batch, a port or via
+arrow       := '->' | '<-' | '<->' | '--'
+kind        := 'sync' | 'async' | 'batch'
+ports       := side? ':' side?          side := 'n'|'e'|'s'|'w'
+via         := 'via' point+
+option      := 'color=' name | 'shape=' name | 'align=' ('center'|'left')
+               # a color name is a built-in, an alias, or a brand colour name
+iconopt     := 'icon=' iconname             # nodes only
+iconname    := [a-z][a-z0-9-]{0,39}
+tagsattr    := 'tags=' string               # nodes only; one token: no space around '='
+               # the string is entries separated by ',' (trimmed, empty ones dropped);
+               # an entry 'icon:' iconname is an icon tag, any other a text tag
+contextattr := 'context=' string            # one token: no space around '='
+point       := number ',' number        (number may end in .5 for via only)
+integer     := [0-9]+
+size        := integer 'x' integer
+id          := [A-Za-z_][A-Za-z0-9_.-]*
+string      := '"' [^"]* '"'
+```
 
 The `typename` slot of a zone, and the link type of a connection, are only open
 in a diagram whose `type` line has been read; otherwise a bare word there is an

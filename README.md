@@ -5,17 +5,23 @@ your own DrawPilot workspace. Works on every plan; the Free plan connects one as
 
 ## Install
 
-    /plugin marketplace add drawpilot-ai/drawpilot-ai-claude-plugin
-    /plugin install drawpilot@drawpilot
+```text
+/plugin marketplace add drawpilot-ai/drawpilot-ai-claude-plugin
+/plugin install drawpilot@drawpilot
+```
 
 Then link a workspace. In DrawPilot, Settings → Workspace → Assistants shows the workspace's MCP
 address (`https://drawpilot.ai/mcp/<code>`). In your project folder run:
 
-    /drawpilot:workspace <address>
+```text
+/drawpilot:workspace <address>
+```
 
 To use one workspace in every folder that has no link of its own, run it once with `--default`:
 
-    /drawpilot:workspace --default <address>
+```text
+/drawpilot:workspace --default <address>
+```
 
 Restart Claude Code, approve the drawpilot server when asked, then run /mcp to sign in.
 

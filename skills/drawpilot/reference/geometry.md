@@ -10,10 +10,12 @@ the same source must produce the same arrangement anywhere.
 - A cell is `cell.w x cell.h` pixels, default `190 x 120`, set by `cell WxH`.
 - `spacing` sets the gap left around a node inside its cell:
 
-      spacing   gap x   gap y
-      tight      22      26
-      normal     56      62
-      wide       78      86
+  ```text
+  spacing   gap x   gap y
+  tight      22      26
+  normal     56      62
+  wide       78      86
+  ```
 
 - A node occupying cells `(x,y)` to `(x+w-1, y+h-1)` is drawn as a rectangle of
   `w*cell.w - gap.x` by `h*cell.h - gap.y`, centred horizontally in its cells.
@@ -47,10 +49,12 @@ what lets a line slide along a node's side but never cross it.
 
 Port points, where a connection meets a node:
 
-      north  (2x + w,      2y)
-      south  (2x + w,      2(y+h))
-      west   (2x,          2y + h)
-      east   (2(x+w),      2y + h)
+```text
+  north  (2x + w,      2y)
+  south  (2x + w,      2(y+h))
+  west   (2x,          2y + h)
+  east   (2(x+w),      2y + h)
+```
 
 `via X,Y` is expressed in absolute cell coordinates and maps to fine `(2X, 2Y)`;
 `.5` values are allowed and land on cell middles, e.g. `via 6.5,2` is fine

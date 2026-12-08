@@ -1,4 +1,9 @@
-# Generated from conformance/cases/order-integration.ga by bin/rails plugin:build. Edit the source, not this copy.
+<!-- Generated from conformance/cases/order-integration.ga by bin/rails plugin:build. Edit the source, not this copy. -->
+# Order integration
+
+An example of DrawPilot diagram source (`.ga`).
+
+```ga
 diagram "Order integration" grid 13x7
 
 zone onprem "On-premises" 0,0 4x7 color=slate {
@@ -29,3 +34,4 @@ fn   -> crm  "upsert account"
 erp  -> db   "JDBC"
 ftp  -> fn   "nightly file" batch
 fn   -- mon  "logs" async
+```
