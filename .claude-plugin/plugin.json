@@ -1,7 +1,7 @@
 {
   "name": "drawpilot",
   "displayName": "DrawPilot",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "description": "Draw, check and save DrawPilot architecture diagrams from Claude Code, in your own workspace.",
   "author": {
     "name": "DrawPilot",
@@ -9,10 +9,26 @@
   },
   "homepage": "https://drawpilot.ai",
   "license": "MIT",
+  "privacyPolicyUrl": "https://drawpilot.ai/privacy",
   "keywords": [
     "diagrams",
     "architecture",
     "drawpilot",
     "mcp"
-  ]
+  ],
+  "userConfig": {
+    "workspace_url": {
+      "type": "string",
+      "title": "DrawPilot workspace address",
+      "description": "Your workspace's MCP address, from DrawPilot, Settings, Workspace, Assistants. It looks like https://drawpilot.ai/mcp/<code>.",
+      "sensitive": false,
+      "required": false
+    }
+  },
+  "mcpServers": {
+    "drawpilot": {
+      "type": "http",
+      "url": "${user_config.workspace_url}"
+    }
+  }
 }

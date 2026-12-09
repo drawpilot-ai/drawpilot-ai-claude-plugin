@@ -10,27 +10,25 @@ your own DrawPilot workspace. Works on every plan; the Free plan connects one as
 /plugin install drawpilot@drawpilot
 ```
 
-Then link a workspace. In DrawPilot, Settings → Workspace → Assistants shows the workspace's MCP
-address (`https://drawpilot.ai/mcp/<code>`). In your project folder run:
+Then set your workspace. In DrawPilot, Settings → Workspace → Assistants shows the workspace's MCP
+address (`https://drawpilot.ai/mcp/<code>`). Paste it into the plugin's setting:
 
 ```text
-/drawpilot:workspace <address>
+/plugin configure drawpilot@drawpilot
 ```
 
-To use one workspace in every folder that has no link of its own, run it once with `--default`:
+(or `/plugin`, the drawpilot plugin, Configure options). Restart Claude Code, then run /mcp to sign
+in. Until the address is set, /mcp shows the plugin's server with "URL is unset or invalid".
 
-```text
-/drawpilot:workspace --default <address>
-```
-
-Restart Claude Code, approve the drawpilot server when asked, then run /mcp to sign in.
+Teammates who work in the same workspace paste the same address, and each signs in with their own
+account.
 
 **Turn on updates** (once): `/plugin`, Marketplaces, drawpilot, Enable auto-update. Claude Code
 does not update plugins from this marketplace by itself until you do. Without it, update by hand
 with `/plugin marketplace update drawpilot`.
 
 You get:
-- the DrawPilot tools, once a workspace is linked;
+- the DrawPilot tools, once the address is set;
 - a skill that knows the diagram language and your workspace's diagram types;
 - `/drawpilot:new`, `/drawpilot:check`, `/drawpilot:open`, `/drawpilot:types` and `/drawpilot:workspace`.
 
@@ -38,7 +36,7 @@ You get:
 
 **In the Code tab**, add the plugin the same way as in Claude Code: open the **+** menu, then
 Plugins, add the marketplace `drawpilot-ai/drawpilot-ai-claude-plugin` (GitHub) and install
-drawpilot. Link a workspace with `/drawpilot:workspace <address>`. It shares its plugins and settings with Claude Code on the same computer.
+drawpilot, then set the address with `/plugin configure drawpilot@drawpilot`. It shares its plugins and settings with Claude Code on the same computer.
 
 **In a chat**, connect DrawPilot as a connector: Settings → Connectors, add a custom connector with
 the workspace address (Settings → Workspace → Assistants in DrawPilot). That gives the DrawPilot tools; the server sends the diagram language with
@@ -56,14 +54,13 @@ auto-update on, it is installed at the next start; otherwise run
 An assistant works in exactly one workspace, the one whose address you give it. A workspace is a
 separate context: a team's, your personal one, or another you keep apart.
 
-- **One folder:** `/drawpilot:workspace <address>` (project scope, saved in the folder's `.mcp.json`).
-- **Every folder:** `/drawpilot:workspace --default <address>` (user scope). A folder's own link
-  wins over it.
-- **Updating from an earlier version** (which asked for the address when installing): run
-  `/drawpilot:workspace --default <address>` once, copying the address from Settings → Workspace →
-  Assistants in DrawPilot.
+- **Every folder:** the address in the plugin's setting (`/plugin configure drawpilot@drawpilot`).
+- **One folder, for you only:** run `/drawpilot:workspace <address>` in that folder. It adds a
+  local `drawpilot` server and blocks the plugin's own server there, in
+  `.claude/settings.local.json`; nothing is meant to be committed. `/drawpilot:workspace --remove`
+  puts the folder back on the setting.
 
-After linking, restart Claude Code, approve the drawpilot server when asked, then run /mcp to sign in.
+After changing either, restart Claude Code, then run /mcp to sign in.
 
 ## About this repository
 

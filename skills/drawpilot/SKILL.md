@@ -87,13 +87,14 @@ Examples of good source:
 If the DrawPilot tools are missing or fail with an authentication error, you can still write and
 explain `.ga` source from the reference above. Tell the user how to connect:
 
-- Run `/mcp` and sign in to DrawPilot under "drawpilot".
-- If no DrawPilot server is linked, or its address is wrong: ask the user to copy the workspace's
-  MCP address from DrawPilot, Settings → Workspace → Assistants (it looks like
-  `https://drawpilot.ai/mcp/<code>`), then run `/drawpilot:workspace <address>` in the project
-  folder, or `/drawpilot:workspace --default <address>` once for every folder. Then restart
-  Claude Code, approve the drawpilot server when asked, and run `/mcp` to sign in. Users of an
-  earlier plugin version run `/drawpilot:workspace --default <address>` once.
+- Run `/mcp` and sign in to DrawPilot under its drawpilot server.
+- If `/mcp` shows the plugin's server failing with "URL is unset or invalid", the plugin setting
+  is empty. Ask the user to copy the workspace's MCP address from DrawPilot,
+  Settings → Workspace → Assistants (it looks like `https://drawpilot.ai/mcp/<code>`), and paste
+  it into the plugin's setting: `/plugin configure drawpilot@drawpilot`, or the plugin's Configure options in `/plugin`. Then
+  restart Claude Code and run `/mcp` to sign in.
+- To use another workspace in one folder, for this user only: `/drawpilot:workspace <address>` in
+  that folder, then restart Claude Code and run `/mcp` to sign in.
 - If a tool says a Free plan limit is reached (diagram types, building blocks, diagrams): tell
   the user; DrawPilot Pro has no limits. Editing what exists always works.
 - If the tools stopped working after the user connected another assistant: the Free plan connects
@@ -101,8 +102,8 @@ explain `.ga` source from the reference above. Tell the user how to connect:
 
 ## Which workspace
 
-An assistant works in exactly one workspace: the one whose address the `drawpilot` server was
-linked with, per folder (`/drawpilot:workspace <address>`) or for every folder
-(`/drawpilot:workspace --default <address>`). A folder's link wins over the default. There is no
-tool to list or switch workspaces; to work in another one, the user links the folder to that
-workspace's address.
+An assistant works in exactly one workspace: the one whose address is in the plugin's setting,
+unless the user linked this folder to another with `/drawpilot:workspace <address>` (for that
+user only; `/drawpilot:workspace --remove` puts the folder back on the setting). There is no tool
+to list or switch workspaces; to work in another one, the user changes the setting or links the
+folder to that workspace's address.
