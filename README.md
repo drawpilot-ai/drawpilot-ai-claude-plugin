@@ -1,9 +1,28 @@
 # DrawPilot for Claude Code
 
-Draw, check and save [DrawPilot](https://drawpilot.ai) architecture diagrams from Claude Code, in
-your own DrawPilot workspace. Works on every plan; the Free plan connects one assistant at a time.
+[DrawPilot](https://drawpilot.ai) makes architecture diagrams in your own style, drawn by your AI
+assistant.
 
-## Install
+- **Define once how you draw:** your diagram types, building blocks and brand colours. DrawPilot
+  turns that into instructions your assistant follows, so every diagram looks the way your
+  organisation draws.
+- **From text to diagram:** paste a solution description (the applications, and what connects to
+  what) and get the architecture diagram.
+- **The context stays with it:** every diagram, and every connection on it, keeps the reason it
+  exists.
+- **Your assistant can set it up for you:** ask it to create the diagram types, building blocks
+  and brand colours from a description of your notation or your style guide.
+
+This plugin gives Claude Code and Claude Desktop the DrawPilot tools and a skill that knows the
+diagram language.
+
+More: [drawpilot.ai](https://drawpilot.ai),
+[DrawPilot for enterprise architects](https://drawpilot.ai/enterprise-architecture) and the
+[language guide](https://drawpilot.ai/docs). It works on every plan; see [Plans](#plans).
+
+<!-- SCREENSHOT: plugin installed in Claude Code (docs/screenshots/01-plugin.png) -->
+
+## Install and connect
 
 ```text
 /plugin marketplace add drawpilot-ai/drawpilot-ai-claude-plugin
@@ -42,6 +61,100 @@ drawpilot, then set the address with `/plugin configure drawpilot@drawpilot`. It
 the workspace address (Settings → Workspace → Assistants in DrawPilot). That gives the DrawPilot tools; the server sends the diagram language with
 them. Uploading this repository as a zip also works, but an uploaded plugin does not update: upload
 the new zip again for each release.
+
+## Example: from solution description to diagram
+
+A fictitious bank wants its SEPA Instant payment flow drawn. In a workspace with a *Solution
+outline* diagram type (layers Channels, Integration, Core systems and External parties), you paste
+the solution description. (The Solution outline example has 11 building blocks, so it needs Pro; on
+Free, set up a type of your own or use the C4 examples below.)
+
+```text
+Solution description: Instant payments (SEPA Instant)
+
+Customers send an instant payment from Mobile Banking or Online Banking,
+confirmed with strong authentication at the Identity Provider.
+Both channels call the Payments API on the API Gateway.
+Before the customer confirms, Verification of Payee checks the
+beneficiary's name against the IBAN with the receiving bank.
+The Payment Hub orchestrates the payment, synchronously, within the
+10-second limit:
+ - Fraud Detection scores it in real time;
+ - Core Banking checks the balance and reserves the funds;
+ - the Payment Hub sends it to the Clearing (CSM) and books it once
+   the CSM confirms.
+Sanctions Screening checks the customer base once a day, not each
+payment, as the Instant Payments Regulation allows.
+The Payment Hub publishes "Payment executed" on the Event Bus:
+ - Notifications tells the customer;
+ - the General Ledger books it;
+ - the Data Platform feeds AML monitoring and reporting, asynchronously,
+   because nothing may slow the payment down.
+```
+
+<!-- SCREENSHOT: the solution description pasted into Claude Code with the request "Draw this as a solution outline" (docs/screenshots/02-pasted-text.png) -->
+
+You ask: *Draw this as a solution outline.* Claude then:
+
+1. calls `get_instructions` for the Solution outline type, which returns the language guide and
+   your rules for that kind of diagram;
+2. places every system in its layer and writes the diagram, with a reason for each connection;
+3. calls `check_diagram` until there are no problems;
+4. calls `save_diagram` and gives you the link.
+
+<!-- SCREENSHOT: the result in Claude Code, with the tool calls and the link (docs/screenshots/03-result.png) -->
+
+The result is a diagram in your notation. The boxes are where Claude placed them, by meaning;
+DrawPilot only routed the lines. The context is part of it: for example, the line from the Payment
+Hub to the Clearing (CSM) says "The CSM confirms within seconds; only then is the payment booked",
+and Sanctions Screening says it screens the customer base once a day rather than each payment.
+
+<!-- SCREENSHOT: the instant-payments diagram in DrawPilot, with its context (docs/screenshots/04-diagram.png) -->
+
+### The same text as C4
+
+The example types in DrawPilot include C4's `c4-context` and `c4-container` (copy them into your
+workspace with Types → Start from an example, then change them as you like). Ask *Make a C4 container diagram of
+this* and the same solution description is drawn as containers, people and external systems. The
+C4 model is by Simon Brown ([c4model.com](https://c4model.com)).
+
+## Why not Mermaid or PlantUML?
+
+They are fine for a sequence or a class diagram. For architecture they get in the way.
+
+| | Mermaid, PlantUML | DrawPilot |
+| --- | --- | --- |
+| Who places the boxes | A layout algorithm decides where each box goes, so your channels and back ends end up wherever it likes. | Your assistant puts each box where you would put it (channels at the top, core systems in the middle, partners at the side). DrawPilot draws the lines between them. |
+| Notation | A generic notation, styled per diagram. | Your building blocks and brand colours, defined once. |
+| Context | A label at most; no reason behind a line. | Context on every element, shown in a legend on export. |
+
+## Plans
+
+- **Free:** 1 workspace, 3 diagram types, 10 building blocks, 25 diagrams, 1 assistant.
+- **Pro:** no limits, several workspaces, brand colours, icons, API tokens and more assistants.
+
+See [drawpilot.ai/pricing](https://drawpilot.ai/pricing).
+
+## The tools
+
+| Tool | What it does |
+| --- | --- |
+| `get_instructions` | The language guide, and your diagram type's rules when you name one. Called before drawing. |
+| `check_diagram` | Compiles source and lists its problems. Saves nothing. |
+| `save_diagram` | Saves source as a new version and returns links. |
+| `get_diagram`, `list_diagrams` | Read one diagram, or list the workspace's diagrams. |
+| `get_diagram_image` | A download link for a saved version as SVG or PNG. |
+| `list_types`, `get_diagram_type`, `get_component_type` | Read the workspace's diagram types and building blocks. |
+| `save_diagram_type`, `save_component_type` | Create or change a diagram type or building block. |
+| `save_brand_colours` | Set the workspace's brand colours (Pro, workspace owner). |
+
+## When the server is not connected
+
+- `/mcp` shows the drawpilot server with "URL is unset or invalid": the workspace address is not
+  set yet. Run `/plugin configure drawpilot@drawpilot` and paste it (DrawPilot, Settings →
+  Workspace → Assistants).
+- The server shows as needing sign-in: choose it in `/mcp` and sign in with your DrawPilot account.
+- After changing the address, restart Claude Code, then run `/mcp` again.
 
 ## Updates
 
