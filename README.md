@@ -178,6 +178,7 @@ for one workspace. How to set one up for a folder is in
 ## About this repository
 
 This repository is published from DrawPilot's own source after each release. Changes made here
-are overwritten. Questions and problems: https://drawpilot.ai.
+are overwritten, but issues are read: questions and problems go to
+[this repository's issues](https://github.com/drawpilot-ai/drawpilot-ai-claude-plugin/issues).
 
 Security problems: `drawpilotai@delperdange.eu`.
