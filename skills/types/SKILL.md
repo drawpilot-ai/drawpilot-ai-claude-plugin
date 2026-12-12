@@ -15,3 +15,5 @@ With a name, call `get_instructions` with it as `type` and summarise the type's 
 what it is for, its arrangement and starting groups, each building block and where it may go, the
 connections and their lines, which blocks and whether the diagram must explain themselves, and the
 starting snippet. Offer the full text if they want it. Change nothing.
+
+If the user or this folder's `CLAUDE.md` names a DrawPilot workspace (`Use the DrawPilot workspace <name>`), pass it as `workspace` on every call.

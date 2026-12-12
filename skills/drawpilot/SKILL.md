@@ -45,6 +45,7 @@ workspace, with a web editor, SVG and PNG.
 
 | Tool | Use it to |
 |---|---|
+| `list_workspaces` | see the workspaces you can use; pass one's code or name as `workspace` |
 | `get_instructions` | read the language guide; with `type`, everything for one diagram type |
 | `list_types` | list the workspace's diagram types and building blocks |
 | `check_diagram` | check source without saving anything |
@@ -85,16 +86,9 @@ Examples of good source:
 ## When the DrawPilot server is not connected
 
 If the DrawPilot tools are missing or fail with an authentication error, you can still write and
-explain `.ga` source from the reference above. Tell the user how to connect:
+explain `.ga` source from the reference above. Tell the user how to connect: run `/mcp`, choose the
+drawpilot server and sign in to DrawPilot. One sign-in covers all their workspaces.
 
-- Run `/mcp` and sign in to DrawPilot under its drawpilot server.
-- If `/mcp` shows the plugin's server failing with "URL is unset or invalid", the plugin setting
-  is empty. Ask the user to copy the workspace's MCP address from DrawPilot,
-  Settings → Workspace → Assistants (it looks like `https://drawpilot.ai/mcp/<code>`), and paste
-  it into the plugin's setting: `/plugin configure drawpilot@drawpilot`, or the plugin's Configure options in `/plugin`. Then
-  restart Claude Code and run `/mcp` to sign in.
-- To use another workspace in one folder, for this user only: `/drawpilot:workspace <address>` in
-  that folder, then restart Claude Code and run `/mcp` to sign in.
 - If a tool says a Free plan limit is reached (diagram types, building blocks, diagrams): tell
   the user; DrawPilot Pro has no limits. Editing what exists always works.
 - If the tools stopped working after the user connected another assistant: the Free plan connects
@@ -102,8 +96,8 @@ explain `.ga` source from the reference above. Tell the user how to connect:
 
 ## Which workspace
 
-An assistant works in exactly one workspace: the one whose address is in the plugin's setting,
-unless the user linked this folder to another with `/drawpilot:workspace <address>` (for that
-user only; `/drawpilot:workspace --remove` puts the folder back on the setting). There is no tool
-to list or switch workspaces; to work in another one, the user changes the setting or links the
-folder to that workspace's address.
+The tools use the user's personal workspace by default. A folder that should use another says so in
+its `CLAUDE.md` with the line `Use the DrawPilot workspace <name>`. When the user or `CLAUDE.md`
+names a workspace, pass it as `workspace` on every call. `list_workspaces` shows the codes and
+names. Every result names its workspace: tell the user which one was used when it is not the
+personal one.

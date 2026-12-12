@@ -14,3 +14,5 @@ the list and ask. Then call `get_diagram` and show the source.
 Remember its `diagram_id` and `revision`. If the source starts with a `type <name>` line, call
 `get_instructions` with that `type` before changing it, so the changes follow the type's rules. When the user asks for changes, edit the source, run
 `check_diagram`, and save with `save_diagram`, passing `diagram_id` and the revision as `based_on`.
+
+If the user or this folder's `CLAUDE.md` names a DrawPilot workspace (`Use the DrawPilot workspace <name>`), pass it as `workspace` on every call.

@@ -22,3 +22,5 @@ Follow the drawpilot skill's workflow:
 
 Say in one or two sentences what the diagram shows, which diagram type it follows (if any), and
 what you left out.
+
+If the user or this folder's `CLAUDE.md` names a DrawPilot workspace (`Use the DrawPilot workspace <name>`), pass it as `workspace` on every call.
