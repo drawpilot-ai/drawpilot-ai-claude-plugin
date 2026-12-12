@@ -78,7 +78,7 @@ node erp core-system "SAP S/4" 2,1 icon=sap tags="PCI,EU,icon:lock"
 ```
 
 - `icon=NAME` puts one icon on a `node`. The names you may use come from the
-  instructions you were given (a built-in set, plus the workspace's own); never
+  instructions you were given (built-in icons, plus the workspace's own); never
   invent one. An unknown name is a warning and the box draws without an icon.
 - `tags="a,b,c"` puts small labels on a `node`: comma separated, at most 3 are
   drawn (more is a warning), a text tag at most 16 characters (longer is cut). An
@@ -320,7 +320,7 @@ warns once, naming the block.
 
 Order of settling: the building block's icon and tags, replaced by the element's
 own; then icons that are not available or not known are dropped; then at most 3
-tags are kept. The built-in set is Lucide (ISC licence, kept beside the data).
+tags are kept. The built-in icons are Lucide (ISC licence, kept beside the data).
 
 ## Diagram type libraries
 
@@ -345,8 +345,8 @@ A diagram type (`diagram_type`): `name`, `version`, `title`, `description`,
   may sit in (`null`: anywhere; `[]` with `top_level` true: only at the top);
   `top_level` (may sit outside every group); `holds`, for a group, the blocks
   that may sit in it (`null`: any); `context_required`. A box is allowed in a
-  group when the box's `inside` allows that group and the group's `holds` (if
-  set) names the box. With `blocks` absent every component is used, anywhere,
+  group when the box's `inside` allows that group and the group's `holds` (when
+  given) names the box. With `blocks` absent every component is used, anywhere,
   with `top_level` true; in an entry, an absent `top_level` means true.
 - `connections`: `null` means anything may connect; otherwise a list of
   `{ "from", "to", "lines" }`. `from` and `to` are block names or `"*"` (any
