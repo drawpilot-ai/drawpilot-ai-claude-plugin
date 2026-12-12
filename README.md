@@ -134,6 +134,7 @@ See [drawpilot.ai/pricing](https://drawpilot.ai/pricing).
 | `get_diagram`, `list_diagrams` | Read one diagram, or list the workspace's diagrams. |
 | `get_diagram_image` | A download link for a saved version as SVG or PNG. |
 | `list_workspaces` | The workspaces you can use, with their codes and names. |
+| `set_default_workspace` | Make a workspace your default, used when a call names none (when you ask). |
 | `list_types`, `get_diagram_type`, `get_component_type` | Read the workspace's diagram types and building blocks. |
 | `save_diagram_type`, `save_component_type` | Create or change a diagram type or building block. |
 | `save_brand_colours` | Set the workspace's brand colours (Pro, workspace owner). |
@@ -151,15 +152,52 @@ auto-update on, it is installed at the next start; otherwise run
 
 ## Which workspace
 
-The tools use your personal workspace by default. A workspace is a separate context: a team's, or
-another you keep apart. A folder that should use another says so in its `CLAUDE.md`:
+At the start of a conversation Claude calls `list_workspaces` and shows you your workspaces, the
+one it will use and how to change it. The workspace is the one the project names, else your
+default. A workspace is a separate context: a team's, or another you keep apart.
+
+- For one conversation: ask for it ("use the Acme workspace"). Claude confirms with "Using <name>
+  for this conversation. Say 'make <name> my default' to keep it for new chats."
+- For a folder: say so in its `CLAUDE.md`:
 
 ```text
 Use the DrawPilot workspace <name>
 ```
 
-Claude then passes that workspace on every call. Ask it to run `list_workspaces` to see the codes
-and names. Every result names its workspace.
+- From now on: say "make <name> my default" (Claude calls `set_default_workspace`), or choose it in
+  DrawPilot, Your settings → Assistants.
+
+Every result names its workspace.
+
+### Bind a folder to one workspace (Pro)
+
+To make a folder work in one workspace only, whatever else you can reach, use an API token made
+for that workspace. Create it in DrawPilot, Your settings → Assistants, choosing the workspace.
+Then, in that folder:
+
+```text
+claude mcp add --scope local --transport http drawpilot https://drawpilot.ai/mcp --header "Authorization: Bearer <token>"
+```
+
+Or share the setup with the team in the folder's `.mcp.json`, with the token in your environment
+(`DRAWPILOT_TOKEN`), never in the file:
+
+```json
+{
+  "mcpServers": {
+    "drawpilot": {
+      "type": "http",
+      "url": "https://drawpilot.ai/mcp",
+      "headers": { "Authorization": "Bearer ${DRAWPILOT_TOKEN}" }
+    }
+  }
+}
+```
+
+Never use `--scope project` with the token itself in the command: that writes it into a file you
+commit. Then disable the plugin's drawpilot server in that folder (`/mcp`), so the two do not
+compete. `list_workspaces` then shows only that workspace. More in
+[the workspaces guide](https://drawpilot.ai/docs/workspaces).
 
 ## About this repository
 

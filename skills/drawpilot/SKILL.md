@@ -46,6 +46,7 @@ workspace, with a web editor, SVG and PNG.
 | Tool | Use it to |
 |---|---|
 | `list_workspaces` | see the workspaces you can use; pass one's code or name as `workspace` |
+| `set_default_workspace` | make a workspace the default, when the user asks |
 | `get_instructions` | read the language guide; with `type`, everything for one diagram type |
 | `list_types` | list the workspace's diagram types and building blocks |
 | `check_diagram` | check source without saving anything |
@@ -96,8 +97,19 @@ drawpilot server and sign in to DrawPilot. One sign-in covers all their workspac
 
 ## Which workspace
 
-The tools use the user's personal workspace by default. A folder that should use another says so in
-its `CLAUDE.md` with the line `Use the DrawPilot workspace <name>`. When the user or `CLAUDE.md`
-names a workspace, pass it as `workspace` on every call. `list_workspaces` shows the codes and
-names. Every result names its workspace: tell the user which one was used when it is not the
-personal one.
+At the start of a conversation, before any other DrawPilot call, call `list_workspaces` and show
+the user their workspaces, the one you will use and its `how_to_change` lines. With only one
+workspace, just say which. Do not ask the user to choose.
+
+The workspace you use is the one the project names (its instructions, or its `CLAUDE.md`, with the
+line `Use the DrawPilot workspace <name>`), else `in_use` (the user's default). Pass a named
+workspace as `workspace` on every call; a call with a `diagram_id` works in that diagram's
+workspace. If the user asks for another workspace for this
+conversation, pass that one; for this project, add the line to the project's `CLAUDE.md`; from
+now on, call `set_default_workspace`. Every result names its workspace.
+
+When the user switches workspace for the conversation, confirm it in one line: "Using <name> for
+this conversation. Say 'make <name> my default' to keep it for new chats."
+
+When `list_workspaces` says the token works in one workspace only, say so and do not offer the
+other ways to change.
