@@ -171,18 +171,8 @@ Every result names its workspace.
 
 ### Bind a folder to one workspace (Pro)
 
-To make a folder work in one workspace only, whatever else you can reach, use an API token made
-for that workspace. Create it in DrawPilot, in the workspace's settings → API tokens (or Your
-settings → Assistants, choosing the workspace).
-Then, in that folder, run (with your token in place of `YOUR_DRAWPILOT_TOKEN`):
-
-```text
-claude mcp add --scope local --transport http drawpilot https://drawpilot.ai/mcp --header "Authorization: Bearer YOUR_DRAWPILOT_TOKEN"
-```
-
-`--scope local` keeps the token out of the files you commit. Then disable the plugin's drawpilot
-server in that folder (`/mcp`), so the two do not compete. `list_workspaces` then shows only that
-workspace. Sharing the setup with a team: see
+To make a folder work in one workspace only, whatever else you can reach, Pro has API tokens made
+for one workspace. How to set one up for a folder is in
 [the workspaces guide](https://drawpilot.ai/docs/workspaces).
 
 ## About this repository

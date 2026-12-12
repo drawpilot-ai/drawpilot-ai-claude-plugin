@@ -23,4 +23,4 @@ Follow the drawpilot skill's workflow:
 Say in one or two sentences what the diagram shows, which diagram type it follows (if any), and
 what you left out.
 
-Before the first DrawPilot call of the conversation, follow the drawpilot skill's "Which workspace": show the workspaces and the one in use. Use the workspace the project names (its instructions or CLAUDE.md: "Use the DrawPilot workspace <name>"), else the one in use, and pass a named workspace as workspace on every call.
+Before the first DrawPilot call of the conversation, follow the drawpilot skill's "Which workspace": show the workspaces and the one in use. Use the workspace the project names (its instructions or CLAUDE.md: "Use the DrawPilot workspace <name>"), else the one in use, and give a named workspace as `workspace` on every call.
