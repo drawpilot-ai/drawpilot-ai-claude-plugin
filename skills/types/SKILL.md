@@ -16,4 +16,4 @@ what it is for, its arrangement and starting groups, each building block and whe
 connections and their lines, which blocks and whether the diagram must explain themselves, and the
 starting snippet. Offer the full text if they want it. Change nothing.
 
-If the user or this folder's `CLAUDE.md` names a DrawPilot workspace (`Use the DrawPilot workspace <name>`), pass it as `workspace` on every call.
+Before the first DrawPilot call of the conversation, follow the drawpilot skill's "Which workspace": show the workspaces and the one in use. Use the workspace the project names (its instructions or CLAUDE.md: "Use the DrawPilot workspace <name>"), else the one in use, and pass a named workspace as workspace on every call.

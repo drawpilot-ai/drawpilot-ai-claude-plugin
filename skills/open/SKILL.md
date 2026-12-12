@@ -15,4 +15,4 @@ Remember its `diagram_id` and `revision`. If the source starts with a `type <nam
 `get_instructions` with that `type` before changing it, so the changes follow the type's rules. When the user asks for changes, edit the source, run
 `check_diagram`, and save with `save_diagram`, passing `diagram_id` and the revision as `based_on`.
 
-If the user or this folder's `CLAUDE.md` names a DrawPilot workspace (`Use the DrawPilot workspace <name>`), pass it as `workspace` on every call.
+Before the first DrawPilot call of the conversation, follow the drawpilot skill's "Which workspace": show the workspaces and the one in use. Use the workspace the project names (its instructions or CLAUDE.md: "Use the DrawPilot workspace <name>"), else the one in use, and pass a named workspace as workspace on every call.

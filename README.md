@@ -172,7 +172,8 @@ Every result names its workspace.
 ### Bind a folder to one workspace (Pro)
 
 To make a folder work in one workspace only, whatever else you can reach, use an API token made
-for that workspace. Create it in DrawPilot, Your settings → Assistants, choosing the workspace.
+for that workspace. Create it in DrawPilot, in the workspace's settings → API tokens (or Your
+settings → Assistants, choosing the workspace).
 Then, in that folder:
 
 ```text
