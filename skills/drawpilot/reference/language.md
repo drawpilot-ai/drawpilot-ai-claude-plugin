@@ -1,4 +1,4 @@
-<!-- Generated from spec/LANGUAGE.md by bin/rails plugin:build. Edit the source, not this copy. -->
+<!-- Generated from DrawPilot's own spec/LANGUAGE. Edit the source, not this copy. -->
 # Language reference (normative)
 
 Version 0.7. This file defines the language. The section between the markers is

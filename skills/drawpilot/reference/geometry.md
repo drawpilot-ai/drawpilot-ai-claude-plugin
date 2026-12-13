@@ -1,4 +1,4 @@
-<!-- Generated from spec/GEOMETRY.md by bin/rails plugin:build. Edit the source, not this copy. -->
+<!-- Generated from DrawPilot's own spec/GEOMETRY. Edit the source, not this copy. -->
 # Geometry (normative)
 
 Everything in the drawing derives from one integer grid. An implementation may

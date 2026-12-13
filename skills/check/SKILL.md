@@ -1,7 +1,7 @@
 ---
 name: check
 description: Check a local .ga file with DrawPilot and list its problems
-argument-hint: "[path/to/file.ga]"
+argument-hint: "[path to a .ga file]"
 disable-model-invocation: true
 ---
 

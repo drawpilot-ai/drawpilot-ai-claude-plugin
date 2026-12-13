@@ -1,4 +1,4 @@
-<!-- Generated from conformance/cases/minimal.ga by bin/rails plugin:build. Edit the source, not this copy. -->
+<!-- Generated from DrawPilot's own conformance/cases/minimal. Edit the source, not this copy. -->
 # Minimal
 
 An example of DrawPilot diagram source (`.ga`).

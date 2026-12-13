@@ -1,4 +1,4 @@
-<!-- Generated from spec/DIAGNOSTICS.md by bin/rails plugin:build. Edit the source, not this copy. -->
+<!-- Generated from DrawPilot's own spec/DIAGNOSTICS. Edit the source, not this copy. -->
 # Diagnostics (normative)
 
 The problem list is a first-class output, not a debugging aid. It is how an

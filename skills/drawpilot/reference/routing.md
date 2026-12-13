@@ -1,4 +1,4 @@
-<!-- Generated from spec/ROUTING.md by bin/rails plugin:build. Edit the source, not this copy. -->
+<!-- Generated from DrawPilot's own spec/ROUTING. Edit the source, not this copy. -->
 # Connection routing (normative behaviour, free implementation)
 
 Routing is the one thing the author does not control cell by cell, so it has to

@@ -1,4 +1,4 @@
-<!-- Generated from spec/RENDERING.md by bin/rails plugin:build. Edit the source, not this copy. -->
+<!-- Generated from DrawPilot's own spec/RENDERING. Edit the source, not this copy. -->
 # Rendering (normative appearance)
 
 The target look is a printed architecture sheet: white paper, boxes with quiet

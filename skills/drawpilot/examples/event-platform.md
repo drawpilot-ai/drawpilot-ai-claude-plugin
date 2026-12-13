@@ -1,4 +1,4 @@
-<!-- Generated from conformance/cases/event-platform.ga by bin/rails plugin:build. Edit the source, not this copy. -->
+<!-- Generated from DrawPilot's own conformance/cases/event-platform. Edit the source, not this copy. -->
 # Event platform
 
 An example of DrawPilot diagram source (`.ga`).
