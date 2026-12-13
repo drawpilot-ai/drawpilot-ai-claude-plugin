@@ -83,11 +83,6 @@ assistant gets", or with `/drawpilot:types`.
 - [Rendering](reference/rendering.md): what the drawing looks like.
 - [Diagnostics](reference/diagnostics.md): every error, warning and info.
 
-Examples of good source:
-- [Minimal](examples/minimal.md)
-- [Order integration](examples/order-integration.md)
-- [Event platform](examples/event-platform.md)
-
 ## When the DrawPilot server is not connected
 
 If the DrawPilot tools are missing or fail with an authentication error, you can still write and
