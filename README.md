@@ -45,10 +45,10 @@ You get:
 
 **In the Code tab**, add the plugin the same way as in Claude Code: open the **+** menu, then
 Plugins, add the marketplace `drawpilot-ai/drawpilot-ai-claude-plugin` (GitHub) and install
-drawpilot, then run `/mcp` to sign in. It shares its plugins and settings with Claude Code on the same computer.
+drawpilot, then run `/mcp` to sign in. It shares its plugins with Claude Code on the same computer.
 
-**In a chat**, connect DrawPilot as a connector: Settings → Connectors, add a custom connector with
-the address `https://drawpilot.ai/mcp` (it is also shown under Settings → Assistants in DrawPilot). That gives the DrawPilot tools, and the server sends the diagram language with them. Uploading this repository as a zip also works, but an uploaded plugin does not update: upload
+**In a chat**, connect DrawPilot as a connector: on Claude's Connectors page, add a custom connector with
+the address `https://drawpilot.ai/mcp` (DrawPilot also shows it under Assistants). That gives the DrawPilot tools, and the server sends the diagram language with them. Uploading this repository as a zip also works, but an uploaded plugin does not update: upload
 the new zip again for each release.
 
 ## Example: from solution description to diagram
@@ -120,7 +120,7 @@ They are fine for a sequence or a class diagram. For architecture they get in th
 ## Plans
 
 - **Free:** 1 workspace, 3 diagram types, 10 building blocks, 25 diagrams, 1 assistant.
-- **Pro:** no limits, several workspaces, brand colours, icons, API tokens and more assistants.
+- **Pro:** no limits, several workspaces, brand colours, icons and more assistants.
 
 See [drawpilot.ai/pricing](https://drawpilot.ai/pricing).
 
@@ -158,21 +158,20 @@ default. A workspace is a separate context: a team's, or another you keep apart.
 
 - For one conversation: ask for it ("use the Acme workspace"). Claude confirms with "Using <name>
   for this conversation. Say 'make <name> my default' to keep it for new chats."
-- For a folder: say so in its `CLAUDE.md`:
+- For a project: say so in its project instructions:
 
 ```text
 Use the DrawPilot workspace <name>
 ```
 
 - From now on: say "make <name> my default" (Claude calls `set_default_workspace`), or choose it in
-  DrawPilot, Your settings → Assistants.
+  DrawPilot, under Assistants.
 
 Every result names its workspace.
 
-### Bind a folder to one workspace (Pro)
+### Keep a project to one workspace (Pro)
 
-To make a folder work in one workspace only, whatever else you can reach, Pro has API tokens made
-for one workspace. How to set one up for a folder is in
+With Pro, a project can be kept to one workspace only, whatever else you can reach. How is in
 [the workspaces guide](https://drawpilot.ai/docs/workspaces).
 
 ## About this repository

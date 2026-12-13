@@ -105,11 +105,11 @@ At the start of a conversation, before any other DrawPilot call, call `list_work
 the user their workspaces, the one you will use and its `how_to_change` lines. With only one
 workspace, just say which. Do not ask the user to choose.
 
-The workspace you use is the one the project names (its instructions, or its `CLAUDE.md`, with the
-line `Use the DrawPilot workspace <name>`), else `in_use` (the user's default). Give a named
+The workspace you use is the one the project names (in its project instructions, with
+the line `Use the DrawPilot workspace <name>`), else `in_use` (the user's default). Give a named
 workspace as `workspace` on every call; a call with a `diagram_id` works in that diagram's
 workspace. If the user asks for another workspace for this
-conversation, use that one; for this project, add the line to the project's `CLAUDE.md`; from
+conversation, use that one; for this project, add the line to the project's instructions; from
 now on, call `set_default_workspace`. Every result names its workspace.
 
 When the user switches workspace for the conversation, confirm it in one line: "Using <name> for
