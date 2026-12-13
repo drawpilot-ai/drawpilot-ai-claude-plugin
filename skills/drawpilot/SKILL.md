@@ -37,9 +37,13 @@ workspace, with a web editor, SVG and PNG.
      get the current source: merge your change into it and save again. Keep its `type` line.
 7. Give the user the links from the result: the editor, SVG and PNG. Do not paste SVG. You cannot
    open the links yourself; they open for the signed-in user.
-8. To save the drawing to a file, call `get_diagram_image` (`format` `svg` or `png`) and run the
-   `command` it returns with Bash straight away: it downloads the file to `filename`, and the link
-   expires after a few minutes.
+8. To see the drawing yourself, call `get_diagram_image` (`format` `png`). Its `download_url` is a
+   link that can be fetched without signing in, for a few minutes: fetch it and look at the
+   drawing, and fix what looks wrong (overlapping lines, a cramped label, a box in the wrong place).
+   If the user wants the drawing as a file, give them the links from step 7: the diagram in
+   DrawPilot, and its SVG and PNG. If they ask you to save it, save it in the folder they name
+   (the current folder if they name none) under the result's `filename`, and skip a name that
+   contains a slash.
 
 ## Tools
 
@@ -52,7 +56,7 @@ workspace, with a web editor, SVG and PNG.
 | `check_diagram` | check source without saving anything |
 | `list_diagrams` | find saved diagrams by name |
 | `get_diagram` | fetch a saved diagram's source and revision |
-| `get_diagram_image` | get a short-lived download link and `curl` command for a saved version's SVG or PNG |
+| `get_diagram_image` | a short-lived link to a saved version's drawing (SVG or PNG), and a file name |
 | `save_diagram` | create a diagram, or save a new version of one |
 | `get_diagram_type`, `save_diagram_type` | read or change a diagram type (only when the user asks to) |
 | `get_component_type`, `save_component_type` | read or change a building block (only when the user asks to) |
