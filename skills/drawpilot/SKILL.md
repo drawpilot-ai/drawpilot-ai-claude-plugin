@@ -77,14 +77,10 @@ field and becomes a new version. A building block's kind (box, group or line) is
 exists. The user can see what the assistant gets for a diagram type in DrawPilot, Types, "What the
 assistant gets", or with `/drawpilot:types`.
 
-## Without a DrawPilot connection
+## When the DrawPilot server is not connected
 
-The language is not bundled with this skill: it comes from the DrawPilot server, so that it is
-always the current one. If the DrawPilot tools are missing or fail with an authentication error,
-you cannot write or check a diagram. Do not write source from memory. Tell the user that DrawPilot
-is not connected, and how to connect: run `/mcp`, choose the drawpilot server and sign in to
-DrawPilot (the plugin's README explains it). One sign-in covers all their workspaces. Then
-carry on once the tools work.
+Without the DrawPilot tools you cannot write or check a diagram: the language guide comes from
+them. Tell the user that DrawPilot is not connected and ask them to connect it.
 
 - If a tool says a Free plan limit is reached (diagram types, building blocks, diagrams): tell
   the user; DrawPilot Pro has no limits. Editing what exists always works.
