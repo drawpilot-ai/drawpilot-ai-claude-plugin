@@ -102,8 +102,10 @@ The second quoted string is the body:
   dropped, so keep bodies short.
 - Body text is centred in `band`, `softband`, `panel` and `pill` boxes and in
   any box whose body has more than one line. `align=left|center` overrides.
-- A node with a body needs at least 2x2 cells at `normal` spacing, 1x2 at
-  `tight`.
+- A one-row node holds a title and two lines of body at `normal` spacing (82px
+  tall): 1x1 cells fit a title and a short line such as a team name, 2x1 a
+  sentence. Only a body with a badge line, or three or more lines, needs a
+  second row.
 
 ## Types
 
@@ -182,6 +184,11 @@ Always give the diagram a context: what it shows and what it wants to make clear
 - Align nodes that talk to each other on the same row or column.
 - Group with zones rather than with proximity.
 - Keep node titles under about 16 characters per cell of width.
+- Size a box to its text: a title and two lines of body fit one row at
+  `normal` spacing, 2x1 cells for a sentence. A box larger than its text needs
+  makes the drawing larger and leaves the box mostly empty.
+- Pack the grid: leave an empty column or row only where a connection label
+  needs room, never as padding.
 - Read the problems list after every render and fix every error and warning by
   moving nodes, widening zones, setting ports, or adding via points. A crossing
   count above zero is worth looking at but is not always avoidable.

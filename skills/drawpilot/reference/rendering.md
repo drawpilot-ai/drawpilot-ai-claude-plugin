@@ -85,10 +85,46 @@ stack. Sizes in pixels:
 - header title and subtitle 29 bold on one line;
 - zone band title 15.5 bold, centred, shrinking to 11.5 to fit;
 - zone chip label 12.5 bold (11.5 when nested), letter-spacing 0.9, upper-cased;
-- node title 14.5 bold with a body, 13.5 bold without, shrinking to 11 in a band;
+- node title 14.5 bold with a body, 13.5 bold without, shrinking to 11 in a band (both multiplied by the box's factor, see below);
 - node type name 11 semibold, letter-spacing 0.4, in the body colour;
-- body text 12.5, line height 16.5;
+- body text 12.5, line height 16.5 (multiplied by the box's factor);
 - connection label 12.5 bold, in the connection colour's title shade.
+
+### Text grows inside its box
+
+The sizes above are the base sizes (factor 1.0). A box of the default shapes (`tint`, `card`,
+`plain`, `dashed`) with a title, or a title and a body, draws its text larger when it has room.
+`pill`, `panel`, `band` and `softband` titles are not scaled, and neither are the node type
+name, tags, icons, zone and connection text.
+
+A box on its own allows the largest of 1.6, 1.5, 1.4, 1.3, 1.2, 1.1 at which all of this holds
+(none holds: 1.0):
+
+- nothing is lost that the box showed at 1.0: no more body lines or badges are dropped, no more
+  lines are cut with `…`, no characters of a cut title are lost, no tag found room at 1.0 and
+  lost it now. A title may wrap onto more lines if all of it still shows;
+- every line keeps 12px from the box's left and right sides, measured with the width estimates
+  (estimates are linear in the size, so wrapping is decided at the scaled size), and its lowest
+  point (baseline plus 0.2 of the size) keeps 12px from the bottom side; a box with tags keeps the
+  tag row and its 6px instead; with an icon, the margin counts from the icon;
+- the top padding is not smaller than at 1.0: with a body the top of the first title line's
+  capitals stays 16.6px below the border; a title alone keeps at least 12px, and under a type name
+  its capitals stay clear of the name.
+
+**One factor per component type.** Within one diagram, boxes that look alike show the same text
+sizes: all boxes of the same component type (the type name a box is declared with) take one
+factor, and boxes written without a type are grouped by shape, colour and size in cells (`WxH`)
+and each group takes one. The group's factor is the largest of the list that every box of the
+group allows on its own: the smallest of their own maxima, unless a wrap makes a box refuse a
+size below its maximum, then the next one every box accepts (none: 1.0). A box of another type,
+or of the same type in another diagram, is not affected. Shapes that do not grow stay out of
+every group. The result does not depend on the order of the boxes.
+
+The title size, the body size, the line heights (19 under a body title, 16 alone, 16.5 body),
+the gap between title and body (8) all scale with the factor; a badge's height is its text size plus 12, so
+its text scales and its 12px of padding does not; the blank
+line between body blocks scales too. Deterministic: a fixed list of factors, tried from the
+largest. Text placement is in spec/GEOMETRY.md, "Text inside a box".
 
 Text fitting may be estimated from character counts, but every estimate must be
 tuned to the font actually used. Text that does not fit a box is dropped; an
