@@ -13,6 +13,7 @@ workspace, with a web editor, SVG and PNG.
 
 1. Call `get_instructions` once per conversation before writing source. It returns the current
    language guide from the server you are connected to, and lists the workspace's diagram types.
+   Call it again when you start a new diagram: its guide is the latest language specification.
 2. **A diagram of a particular kind.** When the user asks for one (an integration landscape, an
    application detail …) or names a diagram type, call `get_instructions` with `type` (names come
    from `list_types` or from the list in step 1). You get what the type is for, its arrangement and
@@ -21,8 +22,7 @@ workspace, with a web editor, SVG and PNG.
    Start from that snippet, keep its first line `type <name>`, and use only the type's building
    blocks by their names. If no type fits, draw without one and say so.
 3. Write the source. Plan the grid first: rows for layers, columns for flow, zones around what
-   belongs together. The language guide from step 1 is the only reference: when unsure about a
-   statement, shape, colour or option, read it again rather than guessing.
+   belongs together.
    Boxes may carry an `icon=` and `tags=`: take icon names only from the `get_instructions`
    result (Pro; never invent one), and tags on every plan.
 4. **Explain the diagram.** Add a `context "…"` line saying what the diagram shows and why, and
@@ -30,8 +30,7 @@ workspace, with a web editor, SVG and PNG.
    asynchronous, why this system owns that data). A diagram type or building block may require it:
    the guide from step 2 says which, and `check_diagram` warns when it is missing.
 5. Call `check_diagram` and fix every error. Warnings are worth fixing (a type's rules show up as
-   warnings); info is optional. Each problem comes with a line number and a message saying what is
-   wrong; fix the source and check again until nothing is left to fix.
+   warnings); info is optional.
 6. Save with `save_diagram`:
    - a new diagram: give a `title`;
    - a change to a saved diagram: call `get_diagram` first, then give its `diagram_id` and its
@@ -79,8 +78,9 @@ assistant gets", or with `/drawpilot:types`.
 
 ## When the DrawPilot server is not connected
 
-Without the DrawPilot tools you cannot write or check a diagram: the language guide comes from
-them. Tell the user that DrawPilot is not connected and ask them to connect it.
+If the DrawPilot tools are missing or fail with an authentication error, tell the user how to
+connect: run `/mcp`, choose the drawpilot server and sign in to DrawPilot. One sign-in covers all
+their workspaces.
 
 - If a tool says a Free plan limit is reached (diagram types, building blocks, diagrams): tell
   the user; DrawPilot Pro has no limits. Editing what exists always works.
