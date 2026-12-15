@@ -85,7 +85,7 @@ The Payment Hub publishes "Payment executed" on the Event Bus:
 
 You ask: *Draw this as a solution outline.* Claude then:
 
-1. calls `get_instructions` for the Solution outline type, which returns the language guide and
+1. calls `get_language_guide` for the Solution outline type, which returns the language guide and
    your rules for that kind of diagram;
 2. places every system in its layer and writes the diagram, with a reason for each connection;
 3. calls `check_diagram` until there are no problems;
@@ -128,7 +128,7 @@ See [drawpilot.ai/pricing](https://drawpilot.ai/pricing).
 
 | Tool | What it does |
 | --- | --- |
-| `get_instructions` | The language guide, and your diagram type's rules when you name one. Called before drawing. |
+| `get_language_guide` | The language guide, and your diagram type's rules when you name one. Called before drawing. |
 | `check_diagram` | Compiles source and lists its problems. Saves nothing. |
 | `save_diagram` | Saves source as a new version and returns links. |
 | `get_diagram`, `list_diagrams` | Read one diagram, or list the workspace's diagrams. |
