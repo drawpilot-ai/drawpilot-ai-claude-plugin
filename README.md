@@ -20,21 +20,17 @@ More: [drawpilot.ai](https://drawpilot.ai),
 [DrawPilot for enterprise architects](https://drawpilot.ai/enterprise-architecture) and the
 [language guide](https://drawpilot.ai/docs). It works on every plan; see [Plans](#plans).
 
-<!-- SCREENSHOT: plugin installed in Claude Code (docs/screenshots/01-plugin.png) -->
+<!-- SCREENSHOT: plugin set up in Claude Code (docs/screenshots/01-plugin.png) -->
 
-## Install and connect
+## Set up the plugin
 
-```text
-/plugin marketplace add drawpilot-ai/drawpilot-ai-claude-plugin
-/plugin install drawpilot@drawpilot
-```
+Add this repository to Claude Code as a plugin marketplace, add the drawpilot plugin from it,
+and sign in to the drawpilot server with your DrawPilot account. One sign-in covers all your
+workspaces. How to set up the plugin, step by step, is on
+[drawpilot.ai/docs/connect](https://drawpilot.ai/docs/connect), and in DrawPilot under Assistants.
 
-Then run `/mcp`, choose the drawpilot server and sign in with your DrawPilot account. One address,
-`https://drawpilot.ai/mcp`, covers all your workspaces.
-
-**Turn on updates** (once): `/plugin`, Marketplaces, drawpilot, Enable auto-update. Claude Code
-does not update plugins from this marketplace by itself until you do. Without it, update by hand
-with `/plugin marketplace update drawpilot`.
+**Turn on updates** (once): in Claude Code's plugin settings, enable auto-update for the drawpilot
+marketplace. Claude Code does not update plugins from this marketplace by itself until you do.
 
 You get:
 - the DrawPilot tools, once you have signed in;
@@ -43,13 +39,12 @@ You get:
 
 ## Claude Desktop
 
-**In the Code tab**, add the plugin the same way as in Claude Code: open the **+** menu, then
-Plugins, add the marketplace `drawpilot-ai/drawpilot-ai-claude-plugin` (GitHub) and install
-drawpilot, then run `/mcp` to sign in. It shares its plugins with Claude Code on the same computer.
+**In the Code tab**, add the plugin the same way as in Claude Code: it has a Plugins menu, and it
+shares its plugins with Claude Code on the same computer.
 
-**In a chat**, connect DrawPilot as a connector: on Claude's Connectors page, add a custom connector with
-the address `https://drawpilot.ai/mcp` (DrawPilot also shows it under Assistants). That gives the DrawPilot tools, and the server sends the diagram language with them. Uploading this repository as a zip also works, but an uploaded plugin does not update: upload
-the new zip again for each release.
+**In a chat**, connect DrawPilot as a custom connector on Claude's Connectors page. DrawPilot shows
+the address to enter under Assistants. That gives the DrawPilot tools, and the server sends the
+diagram language with them.
 
 ## Example: from solution description to diagram
 
@@ -58,28 +53,26 @@ outline* diagram type (layers Channels, Integration, Core systems and External p
 the solution description. (The Solution outline example has 11 building blocks, so it needs Pro; on
 Free, set up a type of your own or use the C4 examples below.)
 
-```text
-Solution description: Instant payments (SEPA Instant)
-
-Customers send an instant payment from Mobile Banking or Online Banking,
-confirmed with strong authentication at the Identity Provider.
-Both channels call the Payments API on the API Gateway.
-Before the customer confirms, Verification of Payee checks the
-beneficiary's name against the IBAN with the receiving bank.
-The Payment Hub orchestrates the payment, synchronously, within the
-10-second limit:
- - Fraud Detection scores it in real time;
- - Core Banking checks the balance and reserves the funds;
- - the Payment Hub sends it to the Clearing (CSM) and books it once
-   the CSM confirms.
-Sanctions Screening checks the customer base once a day, not each
-payment, as the Instant Payments Regulation allows.
-The Payment Hub publishes "Payment executed" on the Event Bus:
- - Notifications tells the customer;
- - the General Ledger books it;
- - the Data Platform feeds AML monitoring and reporting, asynchronously,
-   because nothing may slow the payment down.
-```
+> Solution description: Instant payments (SEPA Instant)  
+>
+> Customers send an instant payment from Mobile Banking or Online Banking,  
+> confirmed with strong authentication at the Identity Provider.  
+> Both channels call the Payments API on the API Gateway.  
+> Before the customer confirms, Verification of Payee checks the  
+> beneficiary's name against the IBAN with the receiving bank.  
+> The Payment Hub orchestrates the payment, synchronously, within the  
+> 10-second limit:  
+>  - Fraud Detection scores it in real time;  
+>  - Core Banking checks the balance and reserves the funds;  
+>  - the Payment Hub sends it to the Clearing (CSM) and books it once  
+>    the CSM confirms.  
+> Sanctions Screening checks the customer base once a day, not each  
+> payment, as the Instant Payments Regulation allows.  
+> The Payment Hub publishes "Payment executed" on the Event Bus:  
+>  - Notifications tells the customer;  
+>  - the General Ledger books it;  
+>  - the Data Platform feeds AML monitoring and reporting, asynchronously,  
+>    because nothing may slow the payment down.  
 
 <!-- SCREENSHOT: the solution description pasted into Claude Code with the request "Draw this as a solution outline" (docs/screenshots/02-pasted-text.png) -->
 
@@ -133,7 +126,7 @@ See [drawpilot.ai/pricing](https://drawpilot.ai/pricing).
 | `check_diagram` | Compiles source and lists its problems. Saves nothing. |
 | `save_diagram` | Saves source as a new version and returns links. |
 | `get_diagram`, `list_diagrams` | Read one diagram, or list the workspace's diagrams. |
-| `get_diagram_image` | A download link for a saved version as SVG or PNG. |
+| `get_diagram_image` | A link to fetch for a saved version as SVG or PNG. |
 | `list_workspaces` | The workspaces you can use, with their codes and names. |
 | `set_default_workspace` | Make a workspace your default, used when a call names none (when you ask). |
 | `list_types`, `get_diagram_type`, `get_component_type` | Read the workspace's diagram types and building blocks. |
@@ -142,7 +135,8 @@ See [drawpilot.ai/pricing](https://drawpilot.ai/pricing).
 
 ## What the plugin sends and fetches
 
-The plugin is text only: skills and a language reference. It contains no program. Claude writes a
+The plugin is text only: skills that tell Claude how to use the DrawPilot tools. It contains no
+program and no copy of the diagram language. Claude writes a
 file on your computer only when you ask it to save a drawing, and it contacts no other service
 than DrawPilot, the one you sign in to.
 
@@ -177,14 +171,14 @@ diagram. How DrawPilot handles what it stores is in the [privacy policy](https:/
 
 ## When the server is not connected
 
-- The server shows as needing sign-in: run `/mcp`, choose drawpilot and sign in with your DrawPilot account.
+- The server shows as needing sign-in: open Claude Code's list of servers, choose drawpilot and sign in with your DrawPilot account.
 - On the Free plan one assistant is connected at a time: signing in again replaces the other.
 
 ## Updates
 
 Each release raises the plugin's version, which is how Claude Code knows there is an update. With
-auto-update on, it is installed at the next start; otherwise run
-`/plugin marketplace update drawpilot`. To see the version you have: `/plugin`, Installed.
+auto-update on, you get it at the next start; otherwise update the drawpilot marketplace by
+hand in Claude Code's plugin settings, which also show the version you have.
 
 ## Which workspace
 
@@ -194,11 +188,7 @@ default. A workspace is a separate context: a team's, or another you keep apart.
 
 - For one conversation: ask for it ("use the Acme workspace"). Claude confirms with "Using <name>
   for this conversation. Say 'make <name> my default' to keep it for new chats."
-- For a project: say so in its project instructions:
-
-```text
-Use the DrawPilot workspace <name>
-```
+- For a project: put the line `Use the DrawPilot workspace <name>` in its project instructions.
 
 - From now on: say "make <name> my default" (Claude calls `set_default_workspace`), or choose it in
   DrawPilot, under Assistants.
