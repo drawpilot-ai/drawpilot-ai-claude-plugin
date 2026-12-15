@@ -85,8 +85,8 @@ The Payment Hub publishes "Payment executed" on the Event Bus:
 
 You ask: *Draw this as a solution outline.* Claude then:
 
-1. calls `get_language_guide` for the Solution outline type, which returns the language guide and
-   your rules for that kind of diagram;
+1. calls `get_language_guide` for the language, then `get_workspace_guide` for the Solution outline
+   type, which returns your rules for that kind of diagram;
 2. places every system in its layer and writes the diagram, with a reason for each connection;
 3. calls `check_diagram` until there are no problems;
 4. calls `save_diagram` and gives you the link.
@@ -128,7 +128,8 @@ See [drawpilot.ai/pricing](https://drawpilot.ai/pricing).
 
 | Tool | What it does |
 | --- | --- |
-| `get_language_guide` | The language guide, and your diagram type's rules when you name one. Called before drawing. |
+| `get_language_guide` | The language guide. Called before drawing. |
+| `get_workspace_guide` | Your colours, icons and diagram types, and a type's rules when you name one. |
 | `check_diagram` | Compiles source and lists its problems. Saves nothing. |
 | `save_diagram` | Saves source as a new version and returns links. |
 | `get_diagram`, `list_diagrams` | Read one diagram, or list the workspace's diagrams. |
@@ -138,6 +139,41 @@ See [drawpilot.ai/pricing](https://drawpilot.ai/pricing).
 | `list_types`, `get_diagram_type`, `get_component_type` | Read the workspace's diagram types and building blocks. |
 | `save_diagram_type`, `save_component_type` | Create or change a diagram type or building block. |
 | `save_brand_colours` | Set the workspace's brand colours (Pro, workspace owner). |
+
+## What the plugin sends and fetches
+
+The plugin is text only: skills and a language reference. It contains no program. Claude writes a
+file on your computer only when you ask it to save a drawing, and it contacts no other service
+than DrawPilot, the one you sign in to.
+
+**Sent to DrawPilot**
+
+- The diagram source and its title, and a note if you give one, when Claude checks or saves a
+  diagram. For `/drawpilot:check` that is the whole content of the `.drawpilot` file you name. When you ask
+  Claude to draw your repository, Claude reads it and writes the diagram; what is sent is that
+  diagram's source, with the names and descriptions Claude put in it, not your files.
+- A name to search for, when Claude looks up a saved diagram.
+- The name or code of the workspace, on each call.
+- Your choice of default workspace, when you ask Claude to change it.
+- A diagram type, a building block or brand colours, only when you ask Claude to create or change
+  one.
+
+**Fetched from DrawPilot**
+
+- The basic language for diagrams, with `get_language_guide`, before Claude writes source: the
+  statements, shapes and colours every DrawPilot diagram is written in, and the order in which to
+  use the tools.
+- Your own definitions, with `get_workspace_guide`: the diagram types and building blocks you defined in
+  your workspace, with your colours and icon names. They are your preferences for how your
+  diagrams look and what they contain, and Claude follows them so that a diagram comes out the
+  way you set it up. You see and change types and building blocks in DrawPilot under Types, and
+  colours and icons in the workspace's settings.
+- The list of your workspaces.
+- Your saved diagrams, the checker's findings, and links to the drawings; and a drawing itself (PNG
+  or SVG) through a link on DrawPilot, when you ask to save it.
+
+The guide comes from the server so that it always matches the version that checks and draws your
+diagram. How DrawPilot handles what it stores is in the [privacy policy](https://drawpilot.ai/privacy).
 
 ## When the server is not connected
 

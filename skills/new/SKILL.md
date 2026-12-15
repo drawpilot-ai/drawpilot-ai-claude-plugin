@@ -11,9 +11,9 @@ If nothing was given after the command, draw this repository's architecture. Rea
 first: the apps and services, the datastores, the queues and the external systems it talks to.
 
 Follow the drawpilot skill's workflow:
-1. `get_language_guide`;
+1. `get_language_guide` and `get_workspace_guide` (without `type`);
 2. if the request names a kind of diagram, or one of the workspace's diagram types fits it, call
-   `get_language_guide` with that `type` and start from its starting snippet; if more than one could
+   `get_workspace_guide` with that `type` and start from its starting snippet; if more than one could
    fit, ask which;
 3. plan the grid and write the source, with a `context "…"` line on what the diagram shows and why;
 4. `check_diagram` until there are no errors;

@@ -5,6 +5,8 @@ Version 0.7. This file defines the language. The section between the markers is
 written to be pasted verbatim into the system prompt of a model that authors
 diagrams, so keep it self-contained and free of implementation detail.
 
+A diagram source is a text file with the extension `.drawpilot`.
+
 <!-- spec:start -->
 A diagram language where YOU place every box on a grid.
 One statement per line. `#` or `//` starts a comment. Indentation is free.
@@ -78,7 +80,7 @@ node erp core-system "SAP S/4" 2,1 icon=sap tags="PCI,EU,icon:lock"
 ```
 
 - `icon=NAME` puts one icon on a `node`. The names you may use come from the
-  instructions you were given (built-in icons, plus the workspace's own); never
+  workspace's definitions (built-in icons, plus the workspace's own); never
   invent one. An unknown name is a warning and the box draws without an icon.
 - `tags="a,b,c"` puts small labels on a `node`: comma separated, at most 3 are
   drawn (more is a warning), a text tag at most 16 characters (longer is cut). An
@@ -119,8 +121,8 @@ plain box.
 
 A diagram may start with `type NAME` (e.g. `type landscape`), or `type NAME 3`
 to pin version 3 of it. The line comes first, before any zone, node or
-connection, and appears at most once. It names the diagram type; the user's
-instructions for that type come from DrawPilot, not from this text.
+connection, and appears at most once. It names the diagram type; the
+definitions of that type come from DrawPilot, not from this text.
 
 A diagram with a `type` line uses building blocks, written in the type slot of
 a node, of a zone and after a connection's endpoints. A block is a box (a

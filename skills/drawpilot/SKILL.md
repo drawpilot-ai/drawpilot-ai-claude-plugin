@@ -1,28 +1,29 @@
 ---
 name: drawpilot
-description: Draw, change, check and explain DrawPilot architecture diagrams (.ga source), including diagrams of the workspace's own diagram types (integration landscape, application detail …) and the types themselves. Use when the user asks for an architecture or system diagram, a diagram of a particular kind, mentions DrawPilot, or works on a .ga file.
+description: Draw, change, check and explain DrawPilot architecture diagrams (.drawpilot source), including diagrams of the workspace's own diagram types (integration landscape, application detail …) and the types themselves. Use when the user asks for an architecture or system diagram, a diagram of a particular kind, mentions DrawPilot, or works on a .drawpilot file.
 ---
 
 # DrawPilot
 
-DrawPilot draws architecture diagrams from short `.ga` source. The author places every box on a
+DrawPilot draws architecture diagrams from short `.drawpilot` source. The author places every box on a
 grid by coordinates. DrawPilot routes the connections and keeps the diagrams in the user's
 workspace, with a web editor, SVG and PNG.
 
 ## Workflow
 
-1. Call `get_language_guide` once per conversation before writing source. It returns the current
-   language guide from the server you are connected to, and lists the workspace's diagram types.
+1. Call `get_language_guide` and `get_workspace_guide` (without `type`) once per conversation
+   before writing source. The first returns the diagram language, the second the workspace's own
+   diagram types, colours and icon names.
 2. **A diagram of a particular kind.** When the user asks for one (an integration landscape, an
-   application detail …) or names a diagram type, call `get_language_guide` with `type` (names come
-   from `list_types` or from the list in step 1). You get what the type is for, its arrangement and
+   application detail …) or names a diagram type, call `get_workspace_guide` with `type` (names come
+   from `list_types` or from `get_workspace_guide` without `type`). You get what the type is for, its arrangement and
    starting groups, every building block with its look, its explanation and where it may go, which
    blocks connect with which lines, which blocks must explain themselves, and the starting snippet.
    Start from that snippet, keep its first line `type <name>`, and use only the type's building
    blocks by their names. If no type fits, draw without one and say so.
 3. Write the source. Plan the grid first: rows for layers, columns for flow, zones around what
    belongs together. Read [the language reference](reference/language.md) when unsure.
-   Boxes may carry an `icon=` and `tags=`: take icon names only from the `get_language_guide`
+   Boxes may carry an `icon=` and `tags=`: take icon names only from the `get_workspace_guide`
    result (Pro; never invent one), and tags on every plan.
 4. **Explain the diagram.** Add a `context "…"` line saying what the diagram shows and why, and
    `context="…"` on the boxes and connections whose choice is not obvious (why this integration is
@@ -54,7 +55,8 @@ workspace, with a web editor, SVG and PNG.
 |---|---|
 | `list_workspaces` | see the workspaces you can use; give a workspace's code or name as `workspace` |
 | `set_default_workspace` | make a workspace the default, when the user asks |
-| `get_language_guide` | read the language guide; with `type`, everything for one diagram type |
+| `get_language_guide` | read the language guide |
+| `get_workspace_guide` | read the workspace's colours, icons and types; with `type`, everything for one diagram type |
 | `list_types` | list the workspace's diagram types and building blocks |
 | `check_diagram` | check source without saving anything |
 | `list_diagrams` | find saved diagrams by name |
@@ -89,7 +91,7 @@ assistant gets", or with `/drawpilot:types`.
 ## When the DrawPilot server is not connected
 
 If the DrawPilot tools are missing or fail with an authentication error, you can still write and
-explain `.ga` source from the reference above. Tell the user how to connect: run `/mcp`, choose the
+explain `.drawpilot` source from the reference above. Tell the user how to connect: run `/mcp`, choose the
 drawpilot server and sign in to DrawPilot. One sign-in covers all their workspaces.
 
 - If a tool says a Free plan limit is reached (diagram types, building blocks, diagrams): tell
